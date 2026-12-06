@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nice Beverage & Food Stuff Factory | Pure & Custom-Branded Water Juba</title>
+  <meta name="description" content="Order 600mL, 1500mL, 450mL Sparkling, and 16L Jumbo packaged drinking water or custom hotel-branded water bottles in Juba, South Sudan." />
+
+  <style>
+    :root {
+      --navy: #1B2A7A;
+      --sky: #0099D6;
+      --sky-light: #E6F6FD;
+      --red: #E31E24;
+      --yellow: #FCD116;
+      --dark: #101828;
+      --muted: #475467;
+      --border: #E4E7EC;
+      --bg: #F8FAFC;
+      --white: #FFFFFF;
+      --success: #027A48;
+      --radius: 12px;
+      --shadow: 0 10px 25px rgba(27, 42, 122, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--dark); line-height: 1.6; }
+
+    /* Navigation */
+    nav {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--sky);
+      padding: 0.75rem 5%; display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+    .brand img { height: 52px; width: auto; object-fit: contain; }
+    .brand-text strong { display: block; color: var(--navy); font-size: 1.05rem; letter-spacing: 0.3px; }
+    .brand-text span { font-size: 0.78rem; color: var(--muted); }
+
+    .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--dark); font-weight: 600; font-size: 0.92rem; }
+    .nav-links a:hover { color: var(--sky); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.65rem 1.25rem; border-radius: 8px; font-weight: 700; font-size: 0.92rem;
+      border: none; cursor: pointer; text-decoration: none; transition: 0.2s ease;
+    }
+    .btn-primary { background: var(--navy); color: var(--white); }
+    .btn-primary:hover { background: #131E5A; }
+    .btn-accent { background: var(--sky); color: var(--white); }
+    .btn-accent:hover { background: #007EB0; }
+    .btn-outline { background: var(--white); color: var(--navy); border: 2px solid var(--navy); }
+    .btn-outline:hover { background: var(--sky-light); }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #0E1A54 0%, var(--navy) 55%, var(--sky) 100%);
+      color: var(--white); padding: 4.5rem 5% 5rem; position: relative; overflow: hidden;
+    }
+    .hero-ribbon {
+      height: 6px;
+      background: linear-gradient(90deg, var(--yellow) 0%, var(--red) 50%, var(--yellow) 100%);
+    }
+    .hero-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 2.5rem; align-items: center;
+    }
+    .badge {
+      display: inline-block; background: rgba(252, 209, 22, 0.18); color: var(--yellow);
+      border: 1px solid rgba(252, 209, 22, 0.5); padding: 0.3rem 0.85rem;
+      border-radius: 999px; font-size: 0.8rem; font-weight: 700; margin-bottom: 1rem;
+    }
+    .hero h1 { font-size: 2.55rem; line-height: 1.2; margin-bottom: 1rem; }
+    .hero p { font-size: 1.05rem; color: #E2E8F0; margin-bottom: 1.75rem; max-width: 600px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+    .hero-card {
+      background: var(--white); color: var(--dark); border-radius: var(--radius);
+      padding: 1.75rem; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      border-top: 5px solid var(--red);
+    }
+    .hero-card h3 { color: var(--navy); margin-bottom: 0.5rem; font-size: 1.15rem; }
+    .hero-card ul { list-style: none; margin: 1rem 0; }
+    .hero-card li { padding: 0.45rem 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; display: flex; justify-content: space-between; }
+    .hero-card li strong { color: var(--navy); }
+
+    /* Sections */
+    section { padding: 4rem 5%; max-width: 1200px; margin: 0 auto; }
+    .section-header { text-align: center; max-width: 700px; margin: 0 auto 2.5rem; }
+    .section-header h2 { font-size: 1.95rem; color: var(--navy); margin-bottom: 0.5rem; }
+    .section-header p { color: var(--muted); }
+
+    /* Product Cards */
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 1.5rem; }
+    .product-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.5rem; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.2s ease;
+    }
+    .product-card:hover { transform: translateY(-4px); border-color: var(--sky); }
+    .sku-tag {
+      display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.65rem;
+      border-radius: 6px; background: var(--sky-light); color: var(--navy); margin-bottom: 0.75rem; width: fit-content;
+    }
+    .sku-tag.branded { background: #FEF3C7; color: #92400E; }
+    .product-card h3 { font-size: 1.2rem; color: var(--navy); margin-bottom: 0.4rem; }
+    .product-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem; }
+    .specs { font-size: 0.85rem; background: var(--bg); padding: 0.75rem; border-radius: 8px; margin-bottom: 1.1rem; }
+    .specs div { display: flex; justify-content: space-between; margin-bottom: 0.25rem; }
+
+    /* Order & Custom Label Portal Form */
+    .portal-wrap {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2rem; align-items: start;
+      background: var(--white); border-radius: var(--radius); padding: 2rem;
+      box-shadow: var(--shadow); border: 1px solid var(--border);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 0.9rem; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 0.86rem; font-weight: 700; color: var(--navy); }
+    input, select, textarea {
+      padding: 0.65rem 0.85rem; border: 1px solid #CBD5E1; border-radius: 8px;
+      font-size: 0.94rem; width: 100%; background: var(--white);
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--sky); box-shadow: 0 0 0 3px rgba(0, 153, 214, 0.15); }
+
+    /* Live Bottle Label Mockup Preview */
+    .preview-box {
+      background: linear-gradient(180deg, var(--sky-light) 0%, #FFFFFF 100%);
+      border: 2px dashed var(--sky); border-radius: var(--radius); padding: 1.5rem; text-align: center;
+    }
+    .bottle-mockup {
+      width: 150px; height: 290px; margin: 1rem auto; position: relative;
+      background: linear-gradient(90deg, rgba(255,255,255,0.85), rgba(210,240,255,0.65), rgba(255,255,255,0.9));
+      border: 2px solid #93C5FD; border-radius: 36px 36px 18px 18px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      box-shadow: inset 0 0 18px rgba(0, 153, 214, 0.2);
+    }
+    .bottle-cap {
+      position: absolute; top: -18px; width: 46px; height: 18px;
+      background: var(--sky); border-radius: 5px 5px 0 0;
+    }
+    .bottle-label {
+      width: 100%; background: var(--white); border-top: 3px solid var(--navy);
+      border-bottom: 3px solid var(--red); padding: 0.65rem 0.4rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .bottle-label img { max-height: 36px; max-width: 110px; object-fit: contain; margin-bottom: 0.25rem; }
+    .bottle-label .client-title { font-size: 0.82rem; font-weight: 800; color: var(--navy); text-transform: uppercase; }
+    .bottle-label .bottled-by { font-size: 0.62rem; color: var(--muted); }
+
+    /* Order Tracker & Quality Strip */
+    .tracker-box {
+      background: var(--navy); color: var(--white); border-radius: var(--radius);
+      padding: 2rem; display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between;
+    }
+    .tracker-form { display: flex; gap: 0.6rem; flex-wrap: wrap; flex: 1; max-width: 480px; }
+    .tracker-form input { flex: 1; min-width: 200px; border: none; }
+
+    .quality-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-top: 2rem;
+    }
+    .q-item {
+      background: var(--white); padding: 1.25rem; border-radius: var(--radius);
+      border-left: 4px solid var(--sky); box-shadow: var(--shadow);
+    }
+    .q-item h4 { color: var(--navy); margin-bottom: 0.3rem; font-size: 1rem; }
+    .q-item p { font-size: 0.86rem; color: var(--muted); }
+
+    /* Status Toast */
+    #statusBanner {
+      display: none; margin-top: 1rem; padding: 0.9rem 1rem; border-radius: 8px;
+      font-weight: 600; font-size: 0.92rem;
+    }
+    .status-ok { background: #ECFDF3; color: var(--success); border: 1px solid #A6F4C5; }
+    .status-err { background: #FEF3F2; color: #B42318; border: 1px solid #FECDCA; }
+
+    /* Footer */
+    footer {
+      background: #0B133B; color: #CBD5E1; padding: 3rem 5% 1.5rem; margin-top: 3rem;
+      border-top: 5px solid var(--yellow);
+    }
+    .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; }
+    footer h4 { color: var(--white); margin-bottom: 0.75rem; }
+    footer p, footer li { font-size: 0.9rem; margin-bottom: 0.4rem; list-style: none; }
+    .copyright { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 2rem; padding-top: 1rem; font-size: 0.82rem; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .portal-wrap { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav>
+    <a href="#" class="brand">
+      <!-- Save your uploaded logo file as nice-logo.png in the same folder -->
+      <img src="nice-logo.png" alt="Nice Beverage & Food Stuff Factory Logo" />
+      <div class="brand-text">
+        <strong>NICE BEVERAGE & FOOD STUFF</strong>
+        <span>Kator, Juba • South Sudan</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#products">Products</a>
+      <a href="#order-portal">Custom Branded Water</a>
+      <a href="#track">Track Order</a>
+      <a href="#quality">ISO 22000 Quality</a>
+    </div>
+    <a href="#order-portal" class="btn btn-primary">Place Order</a>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="badge">ISO 22000:2018 Aligned • Direct Factory Dispatch</span>
+        <h1>Pure Packaged Water & Custom Hotel-Branded Bottles in Juba</h1>
+        <p>
+          Order bulk standard drinking water or custom-labeled bottles featuring your hotel, restaurant, NGO, or corporate logo—purified via Reverse Osmosis, UV, and Ozonation.
+        </p>
+        <div class="hero-actions">
+          <a href="#order-portal" class="btn btn-accent">Order Custom-Branded Water</a>
+          <a href="#products" class="btn btn-outline">View All 4 Product Lines</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Direct B2B & Hospitality Order Desk</h3>
+        <p style="font-size:0.88rem; color:var(--muted);">24/7 digital intake with live factory queue tracking:</p>
+        <ul>
+          <li><span>Still Water (600 mL)</span><strong>24 Bottles / Pack</strong></li>
+          <li><span>Still Water (1500 mL)</span><strong>12 Bottles / Pack</strong></li>
+          <li><span>Sparkling Water (450 mL)</span><strong>Carbonated • 24 / Pack</strong></li>
+          <li><span>Jumbo Dispenser Jar (16 L)</span><strong>Returnable • Tamper-Sealed</strong></li>
+        </ul>
+        <div style="font-size:0.82rem; color:var(--success); font-weight:700;">
+          ● Firebase Cloud Order Sync Active
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="hero-ribbon"></div>
+
+  <!-- Product Catalog Section -->
+  <section id="products">
+    <div class="section-header">
+      <h2>Our Packaged Drinking Water Portfolio</h2>
+      <p>Select any product line below to pre-fill your order request or configure custom private-label branding.</p>
+    </div>
+
+    <div class="product-grid">
+      <!-- 600mL -->
+      <div class="product-card">
+        <div>
+          <span class="sku-tag branded">Custom Label Available</span>
+          <h3>600 mL Still Water</h3>
+          <p>Ideal for hotel guest rooms, conferences, airlines, events, and retail distribution.</p>
+          <div class="specs">
+            <div><span>Packaging:</span><strong>Shrink Pack (24 pcs)</strong></div>
+            <div><span>Treatment:</span><strong>RO + UV + Ozonation</strong></div>
+          </div>
+        </div>
+        <button class="btn btn-primary select-sku" data-sku="600mL Still Water (24-Pack)">Order 600 mL</button>
+      </div>
+
+      <!-- 1500mL -->
+      <div class="product-card">
+        <div>
+          <span class="sku-tag branded">Custom Label Available</span>
+          <h3>1500 mL (1.5 L) Still Water</h3>
+          <p>Designed for hotel dining restaurants, VIP suites, family packs, and wholesale depots.</p>
+          <div class="specs">
+            <div><span>Packaging:</span><strong>Shrink Pack (12 pcs)</strong></div>
+            <div><span>Treatment:</span><strong>RO + UV + Ozonation</strong></div>
+          </div>
+        </div>
+        <button class="btn btn-primary select-sku" data-sku="1500mL Still Water (12-Pack)">Order 1500 mL</button>
+      </div>
+
+      <!-- 450mL Sparkling -->
+      <div class="product-card">
+        <div>
+          <span class="sku-tag">Carbonated Refreshment</span>
+          <h3>450 mL Sparkling Water</h3>
+          <p>Crisp, food-grade CO₂ carbonated water tailored for fine dining, bars, and executive lounges.</p>
+          <div class="specs">
+            <div><span>Packaging:</span><strong>24 Bottles / Pack</strong></div>
+            <div><span>Gas Grade:</span><strong>Certified Beverage CO₂</strong></div>
+          </div>
+        </div>
+        <button class="btn btn-accent select-sku" data-sku="450mL Sparkling Carbonated Water (24-Pack)">Order 450 mL Sparkling</button>
+      </div>
+
+      <!-- 16L Jumbo -->
+      <div class="product-card">
+        <div>
+          <span class="sku-tag">Office & Kitchen Supply</span>
+          <h3>16 Litres "Jumbo" Jar</h3>
+          <p>Sanitized returnable dispenser jars with heat-shrink tamper seals for offices, hotels, and homes.</p>
+          <div class="specs">
+            <div><span>Format:</span><strong>16 L Returnable Jar</strong></div>
+            <div><span>Hygiene:</span><strong>Multi-Stage Hot Wash + Ozone</strong></div>
+          </div>
+        </div>
+        <button class="btn btn-outline select-sku" data-sku="16 Litres Jumbo Returnable Jar">Order 16 L Jumbo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Online Order & Custom Hotel Label Portal -->
+  <section id="order-portal">
+    <div class="section-header">
+      <h2>Submit Standard or Custom-Branded Water Order</h2>
+      <p>Orders save directly to Nice Beverage's cloud dispatch database for immediate sales and production review.</p>
+    </div>
+
+    <div class="portal-wrap">
+      <form id="nbfOrderForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="clientName">Hotel / Company / Buyer Name *</label>
+            <input type="text" id="clientName" placeholder="e.g., Pyramid Continental Hotel" required />
+          </div>
+
+          <div class="form-group">
+            <label for="contactPerson">Contact Person & Role *</label>
+            <input type="text" id="contactPerson" placeholder="e.g., John Doe (Procurement)" required />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone / WhatsApp Number *</label>
+            <input type="tel" id="phone" placeholder="+211 9XX XXX XXX" required />
+          </div>
+
+          <div class="form-group">
+            <label for="deliveryLocation">Delivery Location in Juba *</label>
+            <input type="text" id="deliveryLocation" placeholder="e.g., Hai Cinema / Ministries Rd" required />
+          </div>
+
+          <div class="form-group">
+            <label for="orderType">Order Category *</label>
+            <select id="orderType" required>
+              <option value="Custom Branded Label">Custom Hotel / Corporate Branded Water</option>
+              <option value="Standard Nice Water">Standard Nice Beverage Stock</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="productSku">Select Product SKU *</label>
+            <select id="productSku" required>
+              <option value="600mL Still Water (24-Pack)">600 mL Still Water (24-Pack)</option>
+              <option value="1500mL Still Water (12-Pack)">1500 mL Still Water (12-Pack)</option>
+              <option value="450mL Sparkling Carbonated Water (24-Pack)">450 mL Sparkling Water (24-Pack)</option>
+              <option value="16 Litres Jumbo Returnable Jar">16 Litres Jumbo Jar</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="quantity">Quantity (Cartons / Jars) *</label>
+            <input type="number" id="quantity" min="1" value="50" required />
+          </div>
+
+          <div class="form-group">
+            <label for="deliveryDate">Preferred Delivery Date *</label>
+            <input type="date" id="deliveryDate" required />
+          </div>
+
+          <div class="form-group full" id="brandingFields">
+            <label for="logoUpload">Upload Hotel / Company Logo for Label (PNG, JPG, PDF)</label>
+            <input type="file" id="logoUpload" accept="image/*,.pdf" />
+            <small style="color:var(--muted);">Your uploaded logo previews live on the bottle mockup to the right.</small>
+          </div>
+
+          <div class="form-group full">
+            <label for="notes">Label Text / Special Delivery Instructions</label>
+            <textarea id="notes" rows="2" placeholder="e.g., Print 'Complimentary Guest Water' below hotel logo; deliver before 10:00 AM."></textarea>
+          </div>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn btn-primary" style="width:100%; padding:0.85rem; font-size:1rem;">
+          Submit Order to Nice Beverage Dispatch
+        </button>
+
+        <div id="statusBanner"></div>
+      </form>
+
+      <!-- Live Label Mockup Preview -->
+      <div class="preview-box">
+        <span class="sku-tag branded">Live Custom Label Preview</span>
+        <h3 style="color:var(--navy); font-size:1.1rem;">Your Branded Bottle Mockup</h3>
+        <p style="font-size:0.84rem; color:var(--muted);">See how your hotel name and logo appear on Nice Beverage bottles:</p>
+
+        <div class="bottle-mockup">
+          <div class="bottle-cap"></div>
+          <div class="bottle-label">
+            <img id="previewLogoImg" src="nice-logo.png" alt="Label Logo Preview" />
+            <div class="client-title" id="previewClientTitle">YOUR HOTEL NAME</div>
+            <div class="bottled-by">Purified & Bottled by Nice Beverage Co. Ltd.</div>
+          </div>
+        </div>
+
+        <p style="font-size:0.8rem; color:var(--muted);">
+          * Final print proof is verified by Quality Assurance & Graphic Design before label printing begins.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Order Tracking & ISO Quality Assurance -->
+  <section id="track">
+    <div class="tracker-box">
+      <div>
+        <h3 style="font-size:1.35rem; margin-bottom:0.25rem;">Track Your Order Status</h3>
+        <p style="font-size:0.9rem; color:#CBD5E1;">Enter your Order Reference ID (e.g., <strong>NBF-482910</strong>) to check production & dispatch progress.</p>
+      </div>
+      <div class="tracker-form">
+        <input type="text" id="trackInput" placeholder="Enter Order ID (e.g., NBF-XXXXXX)" />
+        <button type="button" id="trackBtn" class="btn btn-accent">Check Status</button>
+      </div>
+      <div id="trackResult" style="width:100%; font-size:0.92rem; color:var(--yellow); font-weight:600;"></div>
+    </div>
+
+    <div class="quality-strip" id="quality">
+      <div class="q-item">
+        <h4>ISO 22000:2018 Food Safety</h4>
+        <p>Strict Prerequisite Programs (PRPs), hygiene zoning, and HACCP controls across every bottling line.</p>
+      </div>
+      <div class="q-item">
+        <h4>In-House Microbiology Lab</h4>
+        <p>Daily TVC, Coliform, and physicochemical batch verification prior to positive warehouse release.</p>
+      </div>
+      <div class="q-item">
+        <h4>Multi-Barrier Purification</h4>
+        <p>Sand/carbon filtration, Reverse Osmosis (RO), UV sterilization, and automated ozonation.</p>
+      </div>
+      <div class="q-item">
+        <h4>Full Batch Traceability</h4>
+        <p>Every bottle and 16L Jumbo jar carries batch coding linking treatment logs to customer delivery.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <img src="nice-logo.png" alt="Nice Beverage Logo" style="height:55px; background:#fff; padding:6px; border-radius:8px; margin-bottom:0.75rem;" />
+        <p><strong>Nice Beverage & Food Stuff Factory Co. Ltd.</strong><br />Manufacturers of pure still, sparkling, and custom-branded packaged drinking water.</p>
+      </div>
+      <div>
+        <h4>Factory & Dispatch</h4>
+        <ul>
+          <li>Location: Kator, Juba, South Sudan</li>
+          <li>Online Order Desk: Open 24/7</li>
+          <li>Factory Deliveries: Mon – Sat (7:30 AM – 5:30 PM)</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Product Lines</h4>
+        <ul>
+          <li>600 mL Still Water (Standard & Custom Label)</li>
+          <li>1500 mL Still Water (Standard & Custom Label)</li>
+          <li>450 mL Sparkling Carbonated Water</li>
+          <li>16 Litres Returnable Jumbo Jars</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 Nice Beverage & Food Stuff Factory Co. Ltd. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- Firebase SDK Initialization & Live Order Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
+    import {
+      getFirestore, collection, addDoc, query, where, getDocs, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import {
+      getStorage, ref, uploadBytes, getDownloadURL
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-storage.js";
+
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyCgp8-ti1yHSw76wL59EJ6qUuySNqUaIDk",
+      authDomain: "venx-online-market.firebaseapp.com",
+      projectId: "venx-online-market",
+      storageBucket: "venx-online-market.firebasestorage.app",
+      messagingSenderId: "820627929510",
+      appId: "1:820627929510:web:4761652667c64b05077767",
+      measurementId: "G-3FD3JKZRVE"
+    };
+
+    // Initialize Firebase, Analytics, Firestore & Storage
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const db = getFirestore(app);
+    const storage = getStorage(app);
+
+    // 1. Quick-select product buttons scroll to form & pre-select SKU
+    document.querySelectorAll(".select-sku").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("productSku").value = btn.dataset.sku;
+        document.getElementById("order-portal").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    // 2. Live Bottle Mockup Updater (Company Name + Logo Preview)
+    const clientInput = document.getElementById("clientName");
+    const previewTitle = document.getElementById("previewClientTitle");
+    const logoInput = document.getElementById("logoUpload");
+    const previewLogoImg = document.getElementById("previewLogoImg");
+
+    clientInput.addEventListener("input", () => {
+      previewTitle.textContent = clientInput.value.trim() || "YOUR HOTEL NAME";
+    });
+
+    logoInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (file && file.type.startsWith("image/")) {
+        const reader = new FileReader();
+        reader.onload = (ev) => { previewLogoImg.src = ev.target.result; };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // 3. Submit Order to Firebase Firestore (+ Logo Upload to Firebase Storage)
+    const orderForm = document.getElementById("nbfOrderForm");
+    const statusBanner = document.getElementById("statusBanner");
+    const submitBtn = document.getElementById("submitBtn");
+
+    orderForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting Order to Cloud...";
+      statusBanner.style.display = "none";
+
+      try {
+        const orderRefId = "NBF-" + Math.floor(100000 + Math.random() * 900000);
+        let logoDownloadUrl = "";
+
+        // Upload hotel/company logo if attached
+        const logoFile = logoInput.files[0];
+        if (logoFile) {
+          const storageRef = ref(storage, `nice-beverages/brand-logos/${orderRefId}-${logoFile.name}`);
+          const snapshot = await uploadBytes(storageRef, logoFile);
+          logoDownloadUrl = await getDownloadURL(snapshot.ref);
+        }
+
+        // Save order document in Firestore collection 'nice_beverage_orders'
+        await addDoc(collection(db, "nice_beverage_orders"), {
+          orderRefId,
+          clientName: clientInput.value.trim(),
+          contactPerson: document.getElementById("contactPerson").value.trim(),
+          phone: document.getElementById("phone").value.trim(),
+          deliveryLocation: document.getElementById("deliveryLocation").value.trim(),
+          orderType: document.getElementById("orderType").value,
+          productSku: document.getElementById("productSku").value,
+          quantity: Number(document.getElementById("quantity").value),
+          deliveryDate: document.getElementById("deliveryDate").value,
+          notes: document.getElementById("notes").value.trim(),
+          logoUrl: logoDownloadUrl,
+          status: "Pending Sales & Label Review",
+          createdAt: serverTimestamp()
+        });
+
+        statusBanner.className = "status-ok";
+        statusBanner.innerHTML = `✅ Order Received! Your Tracking ID is <strong>${orderRefId}</strong>. Save this code to track dispatch progress.`;
+        statusBanner.style.display = "block";
+        orderForm.reset();
+        previewTitle.textContent = "YOUR HOTEL NAME";
+        previewLogoImg.src = "nice-logo.png";
+      } catch (err) {
+        console.error(err);
+        statusBanner.className = "status-err";
+        statusBanner.textContent = "⚠️ Could not submit order. Please check your internet connection and Firebase Firestore/Storage rules.";
+        statusBanner.style.display = "block";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Order to Nice Beverage Dispatch";
+      }
+    });
+
+    // 4. Live Order Status Lookup
+    document.getElementById("trackBtn").addEventListener("click", async () => {
+      const code = document.getElementById("trackInput").value.trim().toUpperCase();
+      const trackResult = document.getElementById("trackResult");
+      if (!code) {
+        trackResult.textContent = "Please enter an Order Reference ID (e.g., NBF-123456).";
+        return;
+      }
+      trackResult.textContent = "Searching factory dispatch records...";
+      try {
+        const q = query(collection(db, "nice_beverage_orders"), where("orderRefId", "==", code));
+        const snap = await getDocs(q);
+        if (snap.empty) {
+          trackResult.textContent = `No order found matching ${code}. Check the ID and try again.`;
+        } else {
+          const data = snap.docs[0].data();
+          trackResult.textContent = `Order ${data.orderRefId} (${data.clientName} — ${data.quantity}x ${data.productSku}): Status = ${data.status}`;
+        }
+      } catch (err) {
+        trackResult.textContent = "Error checking order status. Verify Firestore read permissions.";
+      }
+    });
+  </script>
+</body>
+</html>
