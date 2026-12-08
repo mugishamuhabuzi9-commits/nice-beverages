@@ -82,11 +82,34 @@
     .btn-danger:hover { background: #FEE4E2; }
     .btn-sm { padding: 0.35rem 0.65rem; font-size: 0.78rem; }
 
-    main { max-width: 1380px; margin: 0 auto; padding: 1.75rem 4% 3rem; }
+    main { max-width: 1400px; margin: 0 auto; padding: 1.75rem 4% 3rem; }
+
+    /* Master Module Switcher */
+    .module-nav {
+      display: flex; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 1.5rem;
+      background: var(--white); padding: 0.75rem; border-radius: var(--radius);
+      box-shadow: var(--shadow); border: 1px solid var(--border);
+    }
+    .mod-btn {
+      padding: 0.65rem 1.1rem; border-radius: 8px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); font-weight: 800; font-size: 0.88rem;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem; transition: 0.18s ease;
+    }
+    .mod-btn:hover { background: var(--bg); color: var(--navy); }
+    .mod-btn.active { background: var(--navy); color: var(--white); }
+    .mod-btn.active.mod-incident { background: var(--red); }
+    .mod-btn.active.mod-confirm { background: var(--success); }
+    .mod-count {
+      background: rgba(16, 24, 40, 0.12); padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.75rem;
+    }
+    .mod-btn.active .mod-count { background: rgba(255, 255, 255, 0.25); color: var(--white); }
+
+    .module-panel { display: none; }
+    .module-panel.active { display: block; }
 
     /* KPI Strip */
     .kpi-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
       gap: 1rem; margin-bottom: 1.5rem;
     }
     .kpi-card {
@@ -97,8 +120,8 @@
     .kpi-card.standard { border-left-color: var(--sky); }
     .kpi-card.pending { border-left-color: var(--red); }
     .kpi-card.ready { border-left-color: var(--success); }
-    .kpi-label { font-size: 0.8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
-    .kpi-val { font-size: 1.85rem; font-weight: 800; color: var(--dark); margin-top: 0.2rem; }
+    .kpi-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .kpi-val { font-size: 1.8rem; font-weight: 800; color: var(--dark); margin-top: 0.2rem; }
     .kpi-sub { font-size: 0.78rem; color: var(--muted); }
 
     /* Tabs & Filter Controls */
@@ -123,7 +146,7 @@
     }
     .filters input { min-width: 230px; }
 
-    /* Orders Table */
+    /* Tables */
     .table-card {
       background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow);
       overflow: hidden; border: 1px solid var(--border);
@@ -144,6 +167,9 @@
     }
     .badge-branded { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
     .badge-standard { background: var(--sky-light); color: var(--navy); border: 1px solid #BAE6FD; }
+    .badge-danger { background: #FEF3F2; color: #B42318; border: 1px solid #FECDCA; }
+    .badge-success { background: var(--success-bg); color: var(--success); border: 1px solid #A6F4C5; }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #FEDF89; }
 
     .logo-thumb {
       width: 46px; height: 46px; border-radius: 8px; border: 1px solid var(--border);
@@ -152,18 +178,28 @@
 
     .status-select {
       padding: 0.4rem 0.55rem; border-radius: 7px; border: 1px solid #CBD5E1;
-      font-size: 0.8rem; font-weight: 700; width: 195px; cursor: pointer;
+      font-size: 0.8rem; font-weight: 700; width: 205px; cursor: pointer;
     }
     .st-pending { background: var(--warn-bg); color: var(--warn); border-color: #FEDF89; }
     .st-progress { background: var(--sky-light); color: var(--navy); border-color: #BAE6FD; }
     .st-done { background: var(--success-bg); color: var(--success); border-color: #A6F4C5; }
+    .st-danger { background: #FEF3F2; color: #B42318; border-color: #FECDCA; }
 
     .batch-input {
-      width: 130px; padding: 0.35rem 0.5rem; border: 1px solid #CBD5E1;
+      width: 145px; padding: 0.35rem 0.5rem; border: 1px solid #CBD5E1;
       border-radius: 6px; font-size: 0.8rem; margin-top: 0.3rem;
     }
 
     .empty-state { text-align: center; padding: 3rem 1rem; color: var(--muted); }
+
+    /* Reviews Grid */
+    .reviews-admin-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem;
+    }
+    .review-admin-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.25rem; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
+    }
 
     /* Modal for Job Sheet / Artwork Preview */
     .modal-backdrop {
@@ -171,7 +207,7 @@
       display: none; align-items: center; justify-content: center; z-index: 2000; padding: 1rem;
     }
     .modal {
-      background: var(--white); border-radius: var(--radius); max-width: 620px; width: 100%;
+      background: var(--white); border-radius: var(--radius); max-width: 640px; width: 100%;
       padding: 1.75rem; box-shadow: 0 25px 50px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto;
     }
     .modal-header {
@@ -197,7 +233,7 @@
     <div class="auth-card">
       <img src="8dc7ec3f-6946-44e2-893b-467ac68f4a67.png" alt="Nice Beverage Logo" onerror="this.style.display='none';" />
       <h2>Factory Dispatch & QA Portal</h2>
-      <p>Enter Nice Beverage staff access PIN to view and manage customer orders.</p>
+      <p>Enter Nice Beverage staff access PIN to view and manage customer orders, delivery approvals, and QA alerts.</p>
       <input type="password" id="pinInput" placeholder="Enter Staff PIN" />
       <button class="btn btn-primary" id="unlockBtn" style="width:100%; padding:0.75rem;">Unlock Dashboard</button>
       <p id="pinError" style="color:#E31E24; font-size:0.82rem; margin-top:0.65rem; display:none;">Incorrect PIN. Try again.</p>
@@ -209,14 +245,14 @@
     <div class="brand">
       <img src="8dc7ec3f-6946-44e2-893b-467ac68f4a67.png" alt="Nice Beverage Logo" onerror="this.style.display='none';" />
       <div>
-        <h1>NICE BEVERAGE — PRODUCTION & DISPATCH ADMIN</h1>
-        <span>Kator, Juba • ISO 22000 Order Queue & Private-Label Control</span>
+        <h1>NICE BEVERAGE — PRODUCTION, QA & DISPATCH ADMIN</h1>
+        <span>Kator, Juba • ISO 22000 Order Queue, Delivery Sign-Offs & Recall Control</span>
       </div>
     </div>
     <div class="header-actions">
       <span class="live-pill">● Live Firestore Sync</span>
-      <button class="btn btn-yellow" id="exportCsvBtn">Export CSV</button>
-      <a href="index.html" class="btn btn-outline">Open Order Portal ↗</a>
+      <button class="btn btn-yellow" id="exportCsvBtn">Export Orders CSV</button>
+      <a href="index.html" class="btn btn-outline">Open Client Portal ↗</a>
     </div>
   </header>
 
@@ -238,68 +274,236 @@
         <div class="kpi-val" id="kpiStandard">0</div>
         <div class="kpi-sub" id="kpiStandardUnits">0 cartons/jars stock</div>
       </div>
-      <div class="kpi-card pending">
-        <div class="kpi-label">Pending Review / Production</div>
-        <div class="kpi-val" id="kpiPending">0</div>
-        <div class="kpi-sub">Needs label proof or bottling</div>
-      </div>
       <div class="kpi-card ready">
-        <div class="kpi-label">QA Released / Delivered</div>
-        <div class="kpi-val" id="kpiCompleted">0</div>
-        <div class="kpi-sub">Cleared by Microbiology Lab</div>
+        <div class="kpi-label">Client Delivery Approvals</div>
+        <div class="kpi-val" id="kpiConfirmed">0</div>
+        <div class="kpi-sub" id="kpiShortages">0 shortage variances</div>
+      </div>
+      <div class="kpi-card pending">
+        <div class="kpi-label">Open QA / Recall Alerts</div>
+        <div class="kpi-val" id="kpiIncidents">0</div>
+        <div class="kpi-sub" id="kpiCriticalIncidents">0 critical recall triggers</div>
       </div>
     </div>
 
-    <!-- Category Tabs & Search/Filter Toolbar -->
-    <div class="toolbar">
-      <div class="tabs">
-        <button class="tab-btn active" data-category="ALL">All Orders</button>
-        <button class="tab-btn branded-tab" data-category="Custom Branded Label">Custom Hotel-Branded Water</button>
-        <button class="tab-btn standard-tab" data-category="Standard Nice Water">Standard Still / Sparkling / Jumbo</button>
+    <!-- Master Workspace Switcher -->
+    <div class="module-nav">
+      <button class="mod-btn active" data-module="modOrders">
+        📦 Orders & Bottling Queue <span class="mod-count" id="cntOrders">0</span>
+      </button>
+      <button class="mod-btn mod-confirm" data-module="modConfirmations">
+        ✅ Client Delivery Approvals <span class="mod-count" id="cntConfirmations">0</span>
+      </button>
+      <button class="mod-btn mod-incident" data-module="modIncidents">
+        ⚠️ Damaged Product / Recall QA <span class="mod-count" id="cntIncidents">0</span>
+      </button>
+      <button class="mod-btn" data-module="modReviews">
+        ⭐ Customer Reviews <span class="mod-count" id="cntReviews">0</span>
+      </button>
+      <button class="mod-btn" data-module="modJars">
+        🔄 16L Jar Returns & Schedules <span class="mod-count" id="cntJars">0</span>
+      </button>
+    </div>
+
+    <!-- =====================================================================
+         MODULE 1: ORDERS & BOTTLING QUEUE (Original Core Feature)
+         ===================================================================== -->
+    <div class="module-panel active" id="modOrders">
+      <div class="toolbar">
+        <div class="tabs">
+          <button class="tab-btn active" data-category="ALL">All Orders</button>
+          <button class="tab-btn branded-tab" data-category="Custom Branded Label">Custom Hotel-Branded Water</button>
+          <button class="tab-btn standard-tab" data-category="Standard Nice Water">Standard Still / Sparkling / Jumbo</button>
+        </div>
+
+        <div class="filters">
+          <input type="text" id="searchInput" placeholder="Search NBF ID, hotel, phone, Juba area..." />
+          <select id="skuFilter">
+            <option value="ALL">All Product SKUs</option>
+            <option value="600mL Still Water (24-Pack)">600 mL Still (24-Pack)</option>
+            <option value="1500mL Still Water (12-Pack)">1500 mL Still (12-Pack)</option>
+            <option value="450mL Sparkling Carbonated Water (24-Pack)">450 mL Sparkling (24-Pack)</option>
+            <option value="16 Litres Jumbo Returnable Jar">16 L Jumbo Jar</option>
+          </select>
+          <select id="statusFilter">
+            <option value="ALL">All Workflow Stages</option>
+            <option value="Pending Sales & Label Review">Pending Sales & Label Review</option>
+            <option value="Label Artwork Approved">Label Artwork Approved</option>
+            <option value="In Bottling & QA Lab Testing">In Bottling & QA Lab Testing</option>
+            <option value="QA Released — Ready for Dispatch">QA Released — Ready for Dispatch</option>
+            <option value="Out for Delivery">Out for Delivery</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Delivered & Client Verified">Delivered & Client Verified</option>
+          </select>
+        </div>
       </div>
 
-      <div class="filters">
-        <input type="text" id="searchInput" placeholder="Search NBF ID, hotel, phone, Juba area..." />
-        <select id="skuFilter">
-          <option value="ALL">All Product SKUs</option>
-          <option value="600mL Still Water (24-Pack)">600 mL Still (24-Pack)</option>
-          <option value="1500mL Still Water (12-Pack)">1500 mL Still (12-Pack)</option>
-          <option value="450mL Sparkling Carbonated Water (24-Pack)">450 mL Sparkling (24-Pack)</option>
-          <option value="16 Litres Jumbo Returnable Jar">16 L Jumbo Jar</option>
-        </select>
-        <select id="statusFilter">
-          <option value="ALL">All Workflow Stages</option>
-          <option value="Pending Sales & Label Review">Pending Sales & Label Review</option>
-          <option value="Label Artwork Approved">Label Artwork Approved</option>
-          <option value="In Bottling & QA Lab Testing">In Bottling & QA Lab Testing</option>
-          <option value="QA Released — Ready for Dispatch">QA Released — Ready for Dispatch</option>
-          <option value="Out for Delivery">Out for Delivery</option>
-          <option value="Delivered">Delivered</option>
-        </select>
+      <div class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID & Date</th>
+                <th>Client / Hotel & Contact</th>
+                <th>Order Type & SKU</th>
+                <th>Qty & Delivery</th>
+                <th>Custom Brand Logo</th>
+                <th>Production / QA Status & Batch #</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTbody">
+              <tr>
+                <td colspan="7" class="empty-state">Connecting to Nice Beverage cloud database...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
 
-    <!-- Orders Table -->
-    <div class="table-card">
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Order ID & Date</th>
-              <th>Client / Hotel & Contact</th>
-              <th>Order Type & SKU</th>
-              <th>Qty & Delivery</th>
-              <th>Custom Brand Logo</th>
-              <th>Production / QA Status & Batch #</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="ordersTbody">
-            <tr>
-              <td colspan="7" class="empty-state">Connecting to Nice Beverage cloud database...</td>
-            </tr>
-          </tbody>
-        </table>
+    <!-- =====================================================================
+         MODULE 2: CLIENT DELIVERY RECEIPT & QUANTITY APPROVALS
+         ===================================================================== -->
+    <div class="module-panel" id="modConfirmations">
+      <div class="toolbar">
+        <div>
+          <strong style="color:var(--navy); font-size:1rem;">Client Goods-Received Approvals</strong>
+          <div style="font-size:0.82rem; color:var(--muted);">Physical delivery sign-offs submitted by hotel storekeepers, F&B managers, and buyers.</div>
+        </div>
+        <div class="filters">
+          <input type="text" id="confSearchInput" placeholder="Search NBF ID, receiver name, driver..." />
+          <select id="confConditionFilter">
+            <option value="ALL">All Delivery Conditions</option>
+            <option value="100% Intact & Accepted">100% Intact & Accepted</option>
+            <option value="Partial Shortage Noted">Partial Shortage Noted</option>
+            <option value="Minor Transit Scuffs (Accepted)">Minor Transit Scuffs (Accepted)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID & Date</th>
+                <th>Receiving Officer</th>
+                <th>Ordered vs. Delivered</th>
+                <th>Seal & Packaging Condition</th>
+                <th>Driver / Truck & Remarks</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="confirmationsTbody">
+              <tr><td colspan="6" class="empty-state">Loading delivery approvals...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         MODULE 3: DAMAGED PRODUCTS & ISO 22000 RECALL INVESTIGATION
+         ===================================================================== -->
+    <div class="module-panel" id="modIncidents">
+      <div class="toolbar">
+        <div>
+          <strong style="color:var(--red); font-size:1rem;">Damaged Product Reports & Batch Recall Control</strong>
+          <div style="font-size:0.82rem; color:var(--muted);">Trace batch numbers, inspect defect photos, and manage replacements or recalls.</div>
+        </div>
+        <div class="filters">
+          <input type="text" id="incSearchInput" placeholder="Search INC ID, batch #, hotel, SKU..." />
+          <select id="incSeverityFilter">
+            <option value="ALL">All Severity Levels</option>
+            <option value="CRITICAL — Initiate Batch Recall">CRITICAL — Initiate Batch Recall</option>
+            <option value="Quarantine & QA Lab Inspection">Quarantine & QA Lab Inspection</option>
+            <option value="Replacement Needed (Transit Damage)">Replacement Needed (Transit Damage)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Ticket ID & Date</th>
+                <th>Client & Contact</th>
+                <th>Product SKU & Batch #</th>
+                <th>Defect Category & Severity</th>
+                <th>Evidence Photo</th>
+                <th>QA Investigation Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="incidentsTbody">
+              <tr><td colspan="7" class="empty-state">Loading quality incidents...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         MODULE 4: CUSTOMER REVIEWS & PRODUCT COMMENTS
+         ===================================================================== -->
+    <div class="module-panel" id="modReviews">
+      <div class="toolbar">
+        <div>
+          <strong style="color:var(--navy); font-size:1rem;">Customer Product Ratings & Comments</strong>
+          <div style="font-size:0.82rem; color:var(--muted);">Feedback submitted by hotels, offices, and consumers on taste, labels, and delivery.</div>
+        </div>
+        <div class="filters">
+          <select id="revRatingFilter">
+            <option value="ALL">All Star Ratings</option>
+            <option value="5">5 Stars Only</option>
+            <option value="4">4 Stars</option>
+            <option value="3">3 Stars</option>
+            <option value="2">2 Stars</option>
+            <option value="1">1 Star</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="reviews-admin-grid" id="reviewsAdminGrid">
+        <div class="empty-state">Loading customer reviews...</div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         MODULE 5: 16L JUMBO JAR RETURNS & STANDING SCHEDULES
+         ===================================================================== -->
+    <div class="module-panel" id="modJars">
+      <div class="toolbar">
+        <div>
+          <strong style="color:var(--navy); font-size:1rem;">16L Returnable Jumbo Jar Pickups & Standing Contracts</strong>
+          <div style="font-size:0.82rem; color:var(--muted);">Coordinate empty jar collection for hot-wash sanitization and full refill swaps.</div>
+        </div>
+        <div class="filters">
+          <input type="text" id="jarSearchInput" placeholder="Search client, Juba location, frequency..." />
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Logged Date</th>
+                <th>Client & Contact</th>
+                <th>Juba Location</th>
+                <th>Empty Jars / Full Refill</th>
+                <th>Schedule Frequency</th>
+                <th>Fleet Route Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="jarsTbody">
+              <tr><td colspan="7" class="empty-state">Loading 16L jar return requests...</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </main>
@@ -369,42 +573,117 @@
     document.getElementById("unlockBtn").addEventListener("click", tryUnlock);
     pinInput.addEventListener("keydown", (e) => { if (e.key === "Enter") tryUnlock(); });
 
-    // 2. State & Status Options
-    const STATUS_OPTIONS = [
+    // Helpers
+    function escapeHtml(str = "") {
+      return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function formatDate(ts) {
+      return ts?.toDate ? ts.toDate().toLocaleDateString() : "Just now";
+    }
+
+    // Master Module Switcher
+    document.querySelectorAll(".mod-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mod-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".module-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.module).classList.add("active");
+      });
+    });
+
+    // =========================================================================
+    // STATE STORES
+    // =========================================================================
+    let allOrders = [];
+    let allConfirmations = [];
+    let allIncidents = [];
+    let allReviews = [];
+    let allJars = [];
+    let activeCategory = "ALL";
+
+    const ORDER_STATUS_OPTIONS = [
       "Pending Sales & Label Review",
       "Label Artwork Approved",
       "In Bottling & QA Lab Testing",
       "QA Released — Ready for Dispatch",
       "Out for Delivery",
-      "Delivered"
+      "Delivered",
+      "Delivered & Client Verified"
     ];
 
-    let allOrders = [];
-    let activeCategory = "ALL";
+    const QA_INCIDENT_STATUS_OPTIONS = [
+      "Open — Under QA Investigation",
+      "Quarantined & Replacement Dispatched",
+      "Batch Recall Initiated",
+      "Closed / Resolved"
+    ];
 
-    // 3. Real-Time Listener on 'nice_beverage_orders'
-    const ordersQuery = query(collection(db, "nice_beverage_orders"), orderBy("createdAt", "desc"));
-    onSnapshot(ordersQuery, (snapshot) => {
+    const JAR_ROUTE_STATUS_OPTIONS = [
+      "Scheduled for Fleet Route",
+      "Driver Dispatched for Pickup",
+      "Jars Collected & In Sanitization",
+      "Completed / Refilled"
+    ];
+
+    // =========================================================================
+    // 1. REAL-TIME LISTENER: ORDERS
+    // =========================================================================
+    onSnapshot(query(collection(db, "nice_beverage_orders"), orderBy("createdAt", "desc")), (snapshot) => {
       allOrders = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      document.getElementById("cntOrders").textContent = allOrders.length;
       updateKpis();
-      renderTable();
+      renderOrdersTable();
     }, (err) => {
-      console.error("Firestore read error:", err);
+      console.error("Orders read error:", err);
       document.getElementById("ordersTbody").innerHTML =
-        `<tr><td colspan="7" class="empty-state">⚠️ Unable to load orders. Check Firestore read rules for <code>nice_beverage_orders</code>.</td></tr>`;
+        `<tr><td colspan="7" class="empty-state">⚠️ Unable to load orders. Check Firestore rules for <code>nice_beverage_orders</code>.</td></tr>`;
     });
 
-    // 4. Update KPI Strip
+    // =========================================================================
+    // 2. REAL-TIME LISTENER: CLIENT DELIVERY CONFIRMATIONS
+    // =========================================================================
+    onSnapshot(query(collection(db, "nice_beverage_delivery_confirmations"), orderBy("confirmedAt", "desc")), (snapshot) => {
+      allConfirmations = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      document.getElementById("cntConfirmations").textContent = allConfirmations.length;
+      updateKpis();
+      renderConfirmationsTable();
+    });
+
+    // =========================================================================
+    // 3. REAL-TIME LISTENER: DAMAGED PRODUCTS & RECALL INCIDENTS
+    // =========================================================================
+    onSnapshot(query(collection(db, "nice_beverage_quality_incidents"), orderBy("reportedAt", "desc")), (snapshot) => {
+      allIncidents = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      document.getElementById("cntIncidents").textContent = allIncidents.length;
+      updateKpis();
+      renderIncidentsTable();
+    });
+
+    // =========================================================================
+    // 4. REAL-TIME LISTENER: CUSTOMER REVIEWS
+    // =========================================================================
+    onSnapshot(query(collection(db, "nice_beverage_reviews"), orderBy("createdAt", "desc")), (snapshot) => {
+      allReviews = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      document.getElementById("cntReviews").textContent = allReviews.length;
+      renderReviewsGrid();
+    });
+
+    // =========================================================================
+    // 5. REAL-TIME LISTENER: 16L JUMBO JAR RETURNS
+    // =========================================================================
+    onSnapshot(query(collection(db, "nice_beverage_jar_returns"), orderBy("createdAt", "desc")), (snapshot) => {
+      allJars = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      document.getElementById("cntJars").textContent = allJars.length;
+      renderJarsTable();
+    });
+
+    // =========================================================================
+    // KPI STRIP UPDATER
+    // =========================================================================
     function updateKpis() {
       const branded = allOrders.filter(o => o.orderType === "Custom Branded Label");
       const standard = allOrders.filter(o => o.orderType !== "Custom Branded Label");
-      const pending = allOrders.filter(o =>
-        ["Pending Sales & Label Review", "Label Artwork Approved", "In Bottling & QA Lab Testing"].includes(o.status)
-      );
-      const completed = allOrders.filter(o =>
-        ["QA Released — Ready for Dispatch", "Out for Delivery", "Delivered"].includes(o.status)
-      );
-
       const sumQty = arr => arr.reduce((acc, item) => acc + (Number(item.quantity) || 0), 0);
 
       document.getElementById("kpiTotal").textContent = allOrders.length;
@@ -416,11 +695,19 @@
       document.getElementById("kpiStandard").textContent = standard.length;
       document.getElementById("kpiStandardUnits").textContent = `${sumQty(standard).toLocaleString()} cartons/jars stock`;
 
-      document.getElementById("kpiPending").textContent = pending.length;
-      document.getElementById("kpiCompleted").textContent = completed.length;
+      const shortages = allConfirmations.filter(c => Number(c.variance) < 0).length;
+      document.getElementById("kpiConfirmed").textContent = allConfirmations.length;
+      document.getElementById("kpiShortages").textContent = `${shortages} shortage variance${shortages === 1 ? "" : "s"}`;
+
+      const openInc = allIncidents.filter(i => i.qaStatus !== "Closed / Resolved");
+      const criticalInc = openInc.filter(i => (i.severity || "").includes("CRITICAL"));
+      document.getElementById("kpiIncidents").textContent = openInc.length;
+      document.getElementById("kpiCriticalIncidents").textContent = `${criticalInc.length} critical recall trigger${criticalInc.length === 1 ? "" : "s"}`;
     }
 
-    // 5. Filter & Render Table
+    // =========================================================================
+    // RENDER MODULE 1: ORDERS TABLE
+    // =========================================================================
     function getFilteredOrders() {
       const term = document.getElementById("searchInput").value.trim().toLowerCase();
       const skuVal = document.getElementById("skuFilter").value;
@@ -431,24 +718,20 @@
         if (skuVal !== "ALL" && o.productSku !== skuVal) return false;
         if (statusVal !== "ALL" && o.status !== statusVal) return false;
         if (term) {
-          const hay = `${o.orderRefId} ${o.clientName} ${o.contactPerson} ${o.phone} ${o.deliveryLocation} ${o.batchCode || ""}`.toLowerCase();
+          const hay = `${o.orderRefId}${o.clientName} ${o.contactPerson}${o.phone} ${o.deliveryLocation}${o.batchCode || ""}`.toLowerCase();
           if (!hay.includes(term)) return false;
         }
         return true;
       });
     }
 
-    function statusClass(st) {
+    function orderStatusClass(st) {
       if (!st || st.includes("Pending")) return "st-pending";
       if (st.includes("Delivered") || st.includes("Released")) return "st-done";
       return "st-progress";
     }
 
-    function escapeHtml(str = "") {
-      return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    }
-
-    function renderTable() {
+    function renderOrdersTable() {
       const tbody = document.getElementById("ordersTbody");
       const list = getFilteredOrders();
 
@@ -459,15 +742,18 @@
 
       tbody.innerHTML = list.map(o => {
         const isBranded = o.orderType === "Custom Branded Label";
-        const createdStr = o.createdAt?.toDate ? o.createdAt.toDate().toLocaleDateString() : "Just now";
+        const createdStr = formatDate(o.createdAt);
         const waDigits = (o.phone || "").replace(/\D/g, "");
-        const waMsg = encodeURIComponent(`Hello ${o.contactPerson || o.clientName}, your Nice Beverage order ${o.orderRefId} (${o.quantity}x ${o.productSku}) status is now: ${o.status}.`);
+        const waMsg = encodeURIComponent(`Hello ${o.contactPerson || o.clientName}, your Nice Beverage order ${o.orderRefId} (${o.quantity}x ${o.productSku}) status is now:${o.status}.`);
+        const statusOpts = ORDER_STATUS_OPTIONS.includes(o.status)
+          ? ORDER_STATUS_OPTIONS
+          : [o.status, ...ORDER_STATUS_OPTIONS];
 
         return `
           <tr>
             <td>
               <strong style="color:var(--navy);">${escapeHtml(o.orderRefId || "N/A")}</strong>
-              <div style="font-size:0.76rem; color:var(--muted);">Logged: ${createdStr}</div>
+              <div style="font-size:0.76rem; color:var(--muted);">Logged: ${createdStr}</div>${o.clientVerifiedBy ? `<span class="badge badge-success" style="margin-top:0.3rem;">✓ Signed by ${escapeHtml(o.clientVerifiedBy)}</span>` : ""}
             </td>
             <td>
               <strong>${escapeHtml(o.clientName)}</strong>
@@ -482,151 +768,4 @@
               <span class="badge ${isBranded ? "badge-branded" : "badge-standard"}">
                 ${isBranded ? "Custom Hotel Branded" : "Standard Nice Stock"}
               </span>
-              <div style="margin-top:0.35rem; font-weight:700;">${escapeHtml(o.productSku)}</div>
-              ${o.notes ? `<div style="font-size:0.78rem; color:var(--muted); margin-top:0.2rem;">Note: ${escapeHtml(o.notes)}</div>` : ""}
-            </td>
-            <td>
-              <strong style="font-size:1rem; color:var(--navy);">${Number(o.quantity).toLocaleString()}</strong> <span style="font-size:0.78rem;">units</span>
-              <div style="font-size:0.8rem; color:var(--muted);">📍 ${escapeHtml(o.deliveryLocation)}</div>
-              <div style="font-size:0.78rem; font-weight:600;">📅 Due: ${escapeHtml(o.deliveryDate)}</div>
-            </td>
-            <td>
-              ${o.logoUrl
-                ? `<a href="${escapeHtml(o.logoUrl)}" target="_blank" title="Open full artwork">
-                     <img src="${escapeHtml(o.logoUrl)}" class="logo-thumb" alt="Client Logo" />
-                   </a>
-                   <a href="${escapeHtml(o.logoUrl)}" target="_blank" style="font-size:0.74rem; color:var(--sky); font-weight:700;">Download File ↗</a>`
-                : `<span style="font-size:0.78rem; color:var(--muted);">${isBranded ? "No file attached" : "Standard Nice Label"}</span>`
-              }
-            </td>
-            <td>
-              <select class="status-select ${statusClass(o.status)}" data-id="${o.id}">
-                ${STATUS_OPTIONS.map(opt => `<option value="${opt}" ${o.status === opt ? "selected" : ""}>${opt}</option>`).join("")}
-              </select>
-              <div>
-                <input
-                  type="text"
-                  class="batch-input"
-                  data-batch-id="${o.id}"
-                  value="${escapeHtml(o.batchCode || "")}"
-                  placeholder="QA Batch # (e.g. B-2612)"
-                  title="Press Enter or click away to save QA Batch Number"
-                />
-              </div>
-            </td>
-            <td>
-              <div style="display:flex; flex-direction:column; gap:0.35rem;">
-                <button class="btn btn-outline btn-sm view-sheet-btn" data-id="${o.id}">Waybill / Details</button>
-                <button class="btn btn-danger btn-sm delete-btn" data-id="${o.id}" data-ref="${escapeHtml(o.orderRefId)}">Delete</button>
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join("");
-
-      attachRowEvents();
-    }
-
-    // 6. Row Actions: Update Status, Save QA Batch Code, View Job Sheet, Delete
-    function attachRowEvents() {
-      document.querySelectorAll(".status-select").forEach(sel => {
-        sel.addEventListener("change", async () => {
-          const docRef = doc(db, "nice_beverage_orders", sel.dataset.id);
-          await updateDoc(docRef, { status: sel.value });
-        });
-      });
-
-      document.querySelectorAll(".batch-input").forEach(inp => {
-        const saveBatch = async () => {
-          const docRef = doc(db, "nice_beverage_orders", inp.dataset.batchId);
-          await updateDoc(docRef, { batchCode: inp.value.trim() });
-        };
-        inp.addEventListener("change", saveBatch);
-      });
-
-      document.querySelectorAll(".view-sheet-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const order = allOrders.find(x => x.id === btn.dataset.id);
-          if (order) openJobModal(order);
-        });
-      });
-
-      document.querySelectorAll(".delete-btn").forEach(btn => {
-        btn.addEventListener("click", async () => {
-          if (confirm(`Delete order ${btn.dataset.ref}? This cannot be undone.`)) {
-            await deleteDoc(doc(db, "nice_beverage_orders", btn.dataset.id));
-          }
-        });
-      });
-    }
-
-    // 7. Job Sheet / Waybill Modal
-    const jobModal = document.getElementById("jobModal");
-    function openJobModal(o) {
-      document.getElementById("modalBody").innerHTML = `
-        <div class="modal-grid">
-          <div><strong>Order Reference</strong>${escapeHtml(o.orderRefId)}</div>
-          <div><strong>Current Workflow Status</strong>${escapeHtml(o.status)}</div>
-          <div><strong>Client / Hotel Name</strong>${escapeHtml(o.clientName)}</div>
-          <div><strong>Contact Person & Phone</strong>${escapeHtml(o.contactPerson)} (${escapeHtml(o.phone)})</div>
-          <div><strong>Order Category</strong>${escapeHtml(o.orderType)}</div>
-          <div><strong>Product SKU & Quantity</strong>${Number(o.quantity).toLocaleString()} × ${escapeHtml(o.productSku)}</div>
-          <div><strong>Delivery Location</strong>${escapeHtml(o.deliveryLocation)}</div>
-          <div><strong>Preferred Delivery Date</strong>${escapeHtml(o.deliveryDate)}</div>
-          <div><strong>QA / ISO 22000 Batch Code</strong>${escapeHtml(o.batchCode || "Pending Assignment")}</div>
-          <div><strong>Artwork / Logo</strong>${o.logoUrl ? `<a href="${escapeHtml(o.logoUrl)}" target="_blank">View Uploaded Logo</a>` : "Standard Nice Label"}</div>
-        </div>
-        <div style="margin-top:0.85rem; background:var(--bg); padding:0.75rem; border-radius:8px; font-size:0.88rem;">
-          <strong style="display:block; font-size:0.75rem; color:var(--muted);">LABEL TEXT / SPECIAL DELIVERY INSTRUCTIONS</strong>
-          ${escapeHtml(o.notes || "None provided.")}
-        </div>
-        <div style="margin-top:1.25rem; display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.75rem; font-size:0.78rem; color:var(--muted); border-top:1px dashed #CBD5E1; padding-top:0.85rem;">
-          <div>QA Microbiology Sign-off:<br><br>______________________</div>
-          <div>Warehouse Dispatch:<br><br>______________________</div>
-          <div>Client Receiver Stamp:<br><br>______________________</div>
-        </div>
-      `;
-      jobModal.style.display = "flex";
-    }
-    document.getElementById("closeModalBtn").addEventListener("click", () => { jobModal.style.display = "none"; });
-    jobModal.addEventListener("click", (e) => { if (e.target === jobModal) jobModal.style.display = "none"; });
-
-    // 8. Category Tabs & Filter Listeners
-    document.querySelectorAll(".tab-btn").forEach(tab => {
-      tab.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(t => t.classList.remove("active"));
-        tab.classList.add("active");
-        activeCategory = tab.dataset.category;
-        renderTable();
-      });
-    });
-
-    document.getElementById("searchInput").addEventListener("input", renderTable);
-    document.getElementById("skuFilter").addEventListener("change", renderTable);
-    document.getElementById("statusFilter").addEventListener("change", renderTable);
-
-    // 9. Export Filtered Orders to CSV
-    document.getElementById("exportCsvBtn").addEventListener("click", () => {
-      const rows = getFilteredOrders();
-      if (!rows.length) return alert("No orders to export.");
-      const headers = ["OrderRefID", "ClientName", "ContactPerson", "Phone", "Location", "Category", "ProductSKU", "Quantity", "DeliveryDate", "Status", "BatchCode", "Notes", "LogoURL"];
-      const csv = [
-        headers.join(","),
-        ...rows.map(r => [
-          r.orderRefId, r.clientName, r.contactPerson, r.phone, r.deliveryLocation,
-          r.orderType, r.productSku, r.quantity, r.deliveryDate, r.status,
-          r.batchCode || "", r.notes || "", r.logoUrl || ""
-        ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))
-      ].join("\n");
-
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `nice-beverage-orders-${new Date().toISOString().slice(0,10)}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-  </script>
-</body>
-</html>
+              <div style="margin-top:0.35rem; font-
