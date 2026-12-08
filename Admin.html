@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin & Dispatch Control | Nice Beverage & Food Stuff Factory</title>
+  <link rel="icon" type="image/png" href="8dc7ec3f-6946-44e2-893b-467ac68f4a67.png" />
+
+  <style>
+    :root {
+      --navy: #1B2A7A;
+      --navy-dark: #0E1A54;
+      --sky: #0099D6;
+      --sky-light: #E6F6FD;
+      --red: #E31E24;
+      --yellow: #FCD116;
+      --dark: #101828;
+      --muted: #475467;
+      --border: #E4E7EC;
+      --bg: #F1F5F9;
+      --white: #FFFFFF;
+      --success: #027A48;
+      --success-bg: #ECFDF3;
+      --warn: #B54708;
+      --warn-bg: #FFFAEB;
+      --radius: 12px;
+      --shadow: 0 6px 20px rgba(16, 24, 40, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--dark); line-height: 1.5; }
+
+    /* Staff Login Gate */
+    #authGate {
+      position: fixed; inset: 0; background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+      display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 1rem;
+    }
+    .auth-card {
+      background: var(--white); padding: 2.25rem; border-radius: var(--radius);
+      max-width: 400px; width: 100%; text-align: center; box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+      border-top: 5px solid var(--yellow);
+    }
+    .auth-card img { height: 58px; margin-bottom: 0.75rem; object-fit: contain; }
+    .auth-card h2 { color: var(--navy); font-size: 1.3rem; margin-bottom: 0.35rem; }
+    .auth-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.25rem; }
+    .auth-card input {
+      width: 100%; padding: 0.75rem; border: 1px solid #CBD5E1; border-radius: 8px;
+      font-size: 1rem; text-align: center; letter-spacing: 2px; margin-bottom: 0.85rem;
+    }
+
+    /* Top Bar */
+    header {
+      background: var(--navy); color: var(--white); padding: 0.85rem 4%;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+      border-bottom: 4px solid var(--sky); position: sticky; top: 0; z-index: 100;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .brand img { height: 46px; background: var(--white); padding: 4px; border-radius: 8px; object-fit: contain; }
+    .brand h1 { font-size: 1.1rem; letter-spacing: 0.3px; }
+    .brand span { font-size: 0.78rem; color: #CBD5E1; display: block; }
+
+    .header-actions { display: flex; gap: 0.65rem; align-items: center; flex-wrap: wrap; }
+    .live-pill {
+      background: rgba(2, 122, 72, 0.25); border: 1px solid #32D583; color: #A6F4C5;
+      padding: 0.3rem 0.75rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      padding: 0.55rem 1rem; border-radius: 8px; font-weight: 700; font-size: 0.85rem;
+      border: none; cursor: pointer; text-decoration: none; transition: 0.18s ease;
+    }
+    .btn-primary { background: var(--navy); color: var(--white); }
+    .btn-primary:hover { background: #131E5A; }
+    .btn-accent { background: var(--sky); color: var(--white); }
+    .btn-accent:hover { background: #007EB0; }
+    .btn-yellow { background: var(--yellow); color: var(--navy-dark); }
+    .btn-yellow:hover { filter: brightness(0.95); }
+    .btn-outline { background: var(--white); color: var(--navy); border: 1px solid #CBD5E1; }
+    .btn-outline:hover { background: var(--sky-light); }
+    .btn-danger { background: #FEF3F2; color: #B42318; border: 1px solid #FECDCA; }
+    .btn-danger:hover { background: #FEE4E2; }
+    .btn-sm { padding: 0.35rem 0.65rem; font-size: 0.78rem; }
+
+    main { max-width: 1380px; margin: 0 auto; padding: 1.75rem 4% 3rem; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem; margin-bottom: 1.5rem;
+    }
+    .kpi-card {
+      background: var(--white); padding: 1.15rem 1.25rem; border-radius: var(--radius);
+      box-shadow: var(--shadow); border-left: 4px solid var(--navy);
+    }
+    .kpi-card.branded { border-left-color: #D97706; }
+    .kpi-card.standard { border-left-color: var(--sky); }
+    .kpi-card.pending { border-left-color: var(--red); }
+    .kpi-card.ready { border-left-color: var(--success); }
+    .kpi-label { font-size: 0.8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .kpi-val { font-size: 1.85rem; font-weight: 800; color: var(--dark); margin-top: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: var(--muted); }
+
+    /* Tabs & Filter Controls */
+    .toolbar {
+      background: var(--white); padding: 1rem 1.25rem; border-radius: var(--radius);
+      box-shadow: var(--shadow); margin-bottom: 1.25rem;
+      display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;
+    }
+    .tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 0.5rem 0.95rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--muted); font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+    .tab-btn.active.branded-tab { background: #B45309; border-color: #B45309; }
+    .tab-btn.active.standard-tab { background: var(--sky); border-color: var(--sky); }
+
+    .filters { display: flex; gap: 0.65rem; flex-wrap: wrap; flex: 1; justify-content: flex-end; }
+    .filters input, .filters select {
+      padding: 0.5rem 0.75rem; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 0.86rem;
+      background: var(--white);
+    }
+    .filters input { min-width: 230px; }
+
+    /* Orders Table */
+    .table-card {
+      background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow);
+      overflow: hidden; border: 1px solid var(--border);
+    }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    thead { background: #F8FAFC; border-bottom: 2px solid var(--border); }
+    th {
+      text-align: left; padding: 0.85rem 0.9rem; font-size: 0.76rem; font-weight: 800;
+      color: var(--navy); text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap;
+    }
+    td { padding: 0.9rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:hover td { background: #F8FAFC; }
+
+    .badge {
+      display: inline-block; padding: 0.22rem 0.6rem; border-radius: 6px;
+      font-size: 0.74rem; font-weight: 700; white-space: nowrap;
+    }
+    .badge-branded { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+    .badge-standard { background: var(--sky-light); color: var(--navy); border: 1px solid #BAE6FD; }
+
+    .logo-thumb {
+      width: 46px; height: 46px; border-radius: 8px; border: 1px solid var(--border);
+      object-fit: contain; background: #fff; padding: 3px; display: block;
+    }
+
+    .status-select {
+      padding: 0.4rem 0.55rem; border-radius: 7px; border: 1px solid #CBD5E1;
+      font-size: 0.8rem; font-weight: 700; width: 195px; cursor: pointer;
+    }
+    .st-pending { background: var(--warn-bg); color: var(--warn); border-color: #FEDF89; }
+    .st-progress { background: var(--sky-light); color: var(--navy); border-color: #BAE6FD; }
+    .st-done { background: var(--success-bg); color: var(--success); border-color: #A6F4C5; }
+
+    .batch-input {
+      width: 130px; padding: 0.35rem 0.5rem; border: 1px solid #CBD5E1;
+      border-radius: 6px; font-size: 0.8rem; margin-top: 0.3rem;
+    }
+
+    .empty-state { text-align: center; padding: 3rem 1rem; color: var(--muted); }
+
+    /* Modal for Job Sheet / Artwork Preview */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(16, 24, 40, 0.6);
+      display: none; align-items: center; justify-content: center; z-index: 2000; padding: 1rem;
+    }
+    .modal {
+      background: var(--white); border-radius: var(--radius); max-width: 620px; width: 100%;
+      padding: 1.75rem; box-shadow: 0 25px 50px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto;
+    }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 2px solid var(--border); padding-bottom: 0.75rem; margin-bottom: 1rem;
+    }
+    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; font-size: 0.9rem; }
+    .modal-grid div { background: var(--bg); padding: 0.65rem; border-radius: 8px; }
+    .modal-grid strong { display: block; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea { position: fixed; inset: 0; background: #fff; padding: 1.5rem; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Staff Access Gate -->
+  <div id="authGate">
+    <div class="auth-card">
+      <img src="8dc7ec3f-6946-44e2-893b-467ac68f4a67.png" alt="Nice Beverage Logo" onerror="this.style.display='none';" />
+      <h2>Factory Dispatch & QA Portal</h2>
+      <p>Enter Nice Beverage staff access PIN to view and manage customer orders.</p>
+      <input type="password" id="pinInput" placeholder="Enter Staff PIN" />
+      <button class="btn btn-primary" id="unlockBtn" style="width:100%; padding:0.75rem;">Unlock Dashboard</button>
+      <p id="pinError" style="color:#E31E24; font-size:0.82rem; margin-top:0.65rem; display:none;">Incorrect PIN. Try again.</p>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header>
+    <div class="brand">
+      <img src="8dc7ec3f-6946-44e2-893b-467ac68f4a67.png" alt="Nice Beverage Logo" onerror="this.style.display='none';" />
+      <div>
+        <h1>NICE BEVERAGE — PRODUCTION & DISPATCH ADMIN</h1>
+        <span>Kator, Juba • ISO 22000 Order Queue & Private-Label Control</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="live-pill">● Live Firestore Sync</span>
+      <button class="btn btn-yellow" id="exportCsvBtn">Export CSV</button>
+      <a href="index.html" class="btn btn-outline">Open Order Portal ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- KPI Summary Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Orders</div>
+        <div class="kpi-val" id="kpiTotal">0</div>
+        <div class="kpi-sub" id="kpiTotalUnits">0 total cartons/jars</div>
+      </div>
+      <div class="kpi-card branded">
+        <div class="kpi-label">Hotel Custom-Branded</div>
+        <div class="kpi-val" id="kpiBranded">0</div>
+        <div class="kpi-sub" id="kpiBrandedUnits">0 cartons private-label</div>
+      </div>
+      <div class="kpi-card standard">
+        <div class="kpi-label">Standard Nice Water</div>
+        <div class="kpi-val" id="kpiStandard">0</div>
+        <div class="kpi-sub" id="kpiStandardUnits">0 cartons/jars stock</div>
+      </div>
+      <div class="kpi-card pending">
+        <div class="kpi-label">Pending Review / Production</div>
+        <div class="kpi-val" id="kpiPending">0</div>
+        <div class="kpi-sub">Needs label proof or bottling</div>
+      </div>
+      <div class="kpi-card ready">
+        <div class="kpi-label">QA Released / Delivered</div>
+        <div class="kpi-val" id="kpiCompleted">0</div>
+        <div class="kpi-sub">Cleared by Microbiology Lab</div>
+      </div>
+    </div>
+
+    <!-- Category Tabs & Search/Filter Toolbar -->
+    <div class="toolbar">
+      <div class="tabs">
+        <button class="tab-btn active" data-category="ALL">All Orders</button>
+        <button class="tab-btn branded-tab" data-category="Custom Branded Label">Custom Hotel-Branded Water</button>
+        <button class="tab-btn standard-tab" data-category="Standard Nice Water">Standard Still / Sparkling / Jumbo</button>
+      </div>
+
+      <div class="filters">
+        <input type="text" id="searchInput" placeholder="Search NBF ID, hotel, phone, Juba area..." />
+        <select id="skuFilter">
+          <option value="ALL">All Product SKUs</option>
+          <option value="600mL Still Water (24-Pack)">600 mL Still (24-Pack)</option>
+          <option value="1500mL Still Water (12-Pack)">1500 mL Still (12-Pack)</option>
+          <option value="450mL Sparkling Carbonated Water (24-Pack)">450 mL Sparkling (24-Pack)</option>
+          <option value="16 Litres Jumbo Returnable Jar">16 L Jumbo Jar</option>
+        </select>
+        <select id="statusFilter">
+          <option value="ALL">All Workflow Stages</option>
+          <option value="Pending Sales & Label Review">Pending Sales & Label Review</option>
+          <option value="Label Artwork Approved">Label Artwork Approved</option>
+          <option value="In Bottling & QA Lab Testing">In Bottling & QA Lab Testing</option>
+          <option value="QA Released — Ready for Dispatch">QA Released — Ready for Dispatch</option>
+          <option value="Out for Delivery">Out for Delivery</option>
+          <option value="Delivered">Delivered</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Orders Table -->
+    <div class="table-card">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID & Date</th>
+              <th>Client / Hotel & Contact</th>
+              <th>Order Type & SKU</th>
+              <th>Qty & Delivery</th>
+              <th>Custom Brand Logo</th>
+              <th>Production / QA Status & Batch #</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTbody">
+            <tr>
+              <td colspan="7" class="empty-state">Connecting to Nice Beverage cloud database...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Job Sheet / Waybill Print Modal -->
+  <div class="modal-backdrop" id="jobModal">
+    <div class="modal" id="printArea">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:0.65rem;">
+          <img src="8dc7ec3f-6946-44e2-893b-467ac68f4a67.png" alt="Logo" style="height:42px;" onerror="this.style.display='none';" />
+          <div>
+            <h3 style="color:var(--navy); font-size:1.05rem;">FACTORY PRODUCTION & DISPATCH WAYBILL</h3>
+            <span style="font-size:0.78rem; color:var(--muted);">Nice Beverage & Food Stuff Factory Co. Ltd. — Kator, Juba</span>
+          </div>
+        </div>
+        <button class="btn btn-outline btn-sm no-print" id="closeModalBtn">✕ Close</button>
+      </div>
+
+      <div id="modalBody"></div>
+
+      <div style="margin-top:1.25rem; display:flex; gap:0.65rem; justify-content:flex-end;" class="no-print">
+        <button class="btn btn-primary" onclick="window.print()">🖨 Print Job Sheet / Waybill</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Live Admin Script -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getFirestore, collection, onSnapshot, doc, updateDoc, deleteDoc, query, orderBy
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    // Change this staff PIN anytime
+    const STAFF_PIN = "NBF2026";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCgp8-ti1yHSw76wL59EJ6qUuySNqUaIDk",
+      authDomain: "venx-online-market.firebaseapp.com",
+      projectId: "venx-online-market",
+      storageBucket: "venx-online-market.firebasestorage.app",
+      messagingSenderId: "820627929510",
+      appId: "1:820627929510:web:4761652667c64b05077767",
+      measurementId: "G-3FD3JKZRVE"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // 1. Staff Gate Logic
+    const authGate = document.getElementById("authGate");
+    const pinInput = document.getElementById("pinInput");
+    const pinError = document.getElementById("pinError");
+
+    if (sessionStorage.getItem("nbf_admin_unlocked") === "true") {
+      authGate.style.display = "none";
+    }
+
+    function tryUnlock() {
+      if (pinInput.value.trim() === STAFF_PIN) {
+        sessionStorage.setItem("nbf_admin_unlocked", "true");
+        authGate.style.display = "none";
+      } else {
+        pinError.style.display = "block";
+      }
+    }
+    document.getElementById("unlockBtn").addEventListener("click", tryUnlock);
+    pinInput.addEventListener("keydown", (e) => { if (e.key === "Enter") tryUnlock(); });
+
+    // 2. State & Status Options
+    const STATUS_OPTIONS = [
+      "Pending Sales & Label Review",
+      "Label Artwork Approved",
+      "In Bottling & QA Lab Testing",
+      "QA Released — Ready for Dispatch",
+      "Out for Delivery",
+      "Delivered"
+    ];
+
+    let allOrders = [];
+    let activeCategory = "ALL";
+
+    // 3. Real-Time Listener on 'nice_beverage_orders'
+    const ordersQuery = query(collection(db, "nice_beverage_orders"), orderBy("createdAt", "desc"));
+    onSnapshot(ordersQuery, (snapshot) => {
+      allOrders = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      updateKpis();
+      renderTable();
+    }, (err) => {
+      console.error("Firestore read error:", err);
+      document.getElementById("ordersTbody").innerHTML =
+        `<tr><td colspan="7" class="empty-state">⚠️ Unable to load orders. Check Firestore read rules for <code>nice_beverage_orders</code>.</td></tr>`;
+    });
+
+    // 4. Update KPI Strip
+    function updateKpis() {
+      const branded = allOrders.filter(o => o.orderType === "Custom Branded Label");
+      const standard = allOrders.filter(o => o.orderType !== "Custom Branded Label");
+      const pending = allOrders.filter(o =>
+        ["Pending Sales & Label Review", "Label Artwork Approved", "In Bottling & QA Lab Testing"].includes(o.status)
+      );
+      const completed = allOrders.filter(o =>
+        ["QA Released — Ready for Dispatch", "Out for Delivery", "Delivered"].includes(o.status)
+      );
+
+      const sumQty = arr => arr.reduce((acc, item) => acc + (Number(item.quantity) || 0), 0);
+
+      document.getElementById("kpiTotal").textContent = allOrders.length;
+      document.getElementById("kpiTotalUnits").textContent = `${sumQty(allOrders).toLocaleString()} total cartons/jars`;
+
+      document.getElementById("kpiBranded").textContent = branded.length;
+      document.getElementById("kpiBrandedUnits").textContent = `${sumQty(branded).toLocaleString()} cartons private-label`;
+
+      document.getElementById("kpiStandard").textContent = standard.length;
+      document.getElementById("kpiStandardUnits").textContent = `${sumQty(standard).toLocaleString()} cartons/jars stock`;
+
+      document.getElementById("kpiPending").textContent = pending.length;
+      document.getElementById("kpiCompleted").textContent = completed.length;
+    }
+
+    // 5. Filter & Render Table
+    function getFilteredOrders() {
+      const term = document.getElementById("searchInput").value.trim().toLowerCase();
+      const skuVal = document.getElementById("skuFilter").value;
+      const statusVal = document.getElementById("statusFilter").value;
+
+      return allOrders.filter(o => {
+        if (activeCategory !== "ALL" && o.orderType !== activeCategory) return false;
+        if (skuVal !== "ALL" && o.productSku !== skuVal) return false;
+        if (statusVal !== "ALL" && o.status !== statusVal) return false;
+        if (term) {
+          const hay = `${o.orderRefId} ${o.clientName} ${o.contactPerson} ${o.phone} ${o.deliveryLocation} ${o.batchCode || ""}`.toLowerCase();
+          if (!hay.includes(term)) return false;
+        }
+        return true;
+      });
+    }
+
+    function statusClass(st) {
+      if (!st || st.includes("Pending")) return "st-pending";
+      if (st.includes("Delivered") || st.includes("Released")) return "st-done";
+      return "st-progress";
+    }
+
+    function escapeHtml(str = "") {
+      return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("ordersTbody");
+      const list = getFilteredOrders();
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="empty-state">No orders match the current filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(o => {
+        const isBranded = o.orderType === "Custom Branded Label";
+        const createdStr = o.createdAt?.toDate ? o.createdAt.toDate().toLocaleDateString() : "Just now";
+        const waDigits = (o.phone || "").replace(/\D/g, "");
+        const waMsg = encodeURIComponent(`Hello ${o.contactPerson || o.clientName}, your Nice Beverage order ${o.orderRefId} (${o.quantity}x ${o.productSku}) status is now: ${o.status}.`);
+
+        return `
+          <tr>
+            <td>
+              <strong style="color:var(--navy);">${escapeHtml(o.orderRefId || "N/A")}</strong>
+              <div style="font-size:0.76rem; color:var(--muted);">Logged: ${createdStr}</div>
+            </td>
+            <td>
+              <strong>${escapeHtml(o.clientName)}</strong>
+              <div style="font-size:0.8rem; color:var(--muted);">${escapeHtml(o.contactPerson)}</div>
+              <div style="font-size:0.8rem;">
+                <a href="https://wa.me/${waDigits}?text=${waMsg}" target="_blank" style="color:var(--success); text-decoration:none; font-weight:600;">
+                  📱 ${escapeHtml(o.phone)}
+                </a>
+              </div>
+            </td>
+            <td>
+              <span class="badge ${isBranded ? "badge-branded" : "badge-standard"}">
+                ${isBranded ? "Custom Hotel Branded" : "Standard Nice Stock"}
+              </span>
+              <div style="margin-top:0.35rem; font-weight:700;">${escapeHtml(o.productSku)}</div>
+              ${o.notes ? `<div style="font-size:0.78rem; color:var(--muted); margin-top:0.2rem;">Note: ${escapeHtml(o.notes)}</div>` : ""}
+            </td>
+            <td>
+              <strong style="font-size:1rem; color:var(--navy);">${Number(o.quantity).toLocaleString()}</strong> <span style="font-size:0.78rem;">units</span>
+              <div style="font-size:0.8rem; color:var(--muted);">📍 ${escapeHtml(o.deliveryLocation)}</div>
+              <div style="font-size:0.78rem; font-weight:600;">📅 Due: ${escapeHtml(o.deliveryDate)}</div>
+            </td>
+            <td>
+              ${o.logoUrl
+                ? `<a href="${escapeHtml(o.logoUrl)}" target="_blank" title="Open full artwork">
+                     <img src="${escapeHtml(o.logoUrl)}" class="logo-thumb" alt="Client Logo" />
+                   </a>
+                   <a href="${escapeHtml(o.logoUrl)}" target="_blank" style="font-size:0.74rem; color:var(--sky); font-weight:700;">Download File ↗</a>`
+                : `<span style="font-size:0.78rem; color:var(--muted);">${isBranded ? "No file attached" : "Standard Nice Label"}</span>`
+              }
+            </td>
+            <td>
+              <select class="status-select ${statusClass(o.status)}" data-id="${o.id}">
+                ${STATUS_OPTIONS.map(opt => `<option value="${opt}" ${o.status === opt ? "selected" : ""}>${opt}</option>`).join("")}
+              </select>
+              <div>
+                <input
+                  type="text"
+                  class="batch-input"
+                  data-batch-id="${o.id}"
+                  value="${escapeHtml(o.batchCode || "")}"
+                  placeholder="QA Batch # (e.g. B-2612)"
+                  title="Press Enter or click away to save QA Batch Number"
+                />
+              </div>
+            </td>
+            <td>
+              <div style="display:flex; flex-direction:column; gap:0.35rem;">
+                <button class="btn btn-outline btn-sm view-sheet-btn" data-id="${o.id}">Waybill / Details</button>
+                <button class="btn btn-danger btn-sm delete-btn" data-id="${o.id}" data-ref="${escapeHtml(o.orderRefId)}">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      attachRowEvents();
+    }
+
+    // 6. Row Actions: Update Status, Save QA Batch Code, View Job Sheet, Delete
+    function attachRowEvents() {
+      document.querySelectorAll(".status-select").forEach(sel => {
+        sel.addEventListener("change", async () => {
+          const docRef = doc(db, "nice_beverage_orders", sel.dataset.id);
+          await updateDoc(docRef, { status: sel.value });
+        });
+      });
+
+      document.querySelectorAll(".batch-input").forEach(inp => {
+        const saveBatch = async () => {
+          const docRef = doc(db, "nice_beverage_orders", inp.dataset.batchId);
+          await updateDoc(docRef, { batchCode: inp.value.trim() });
+        };
+        inp.addEventListener("change", saveBatch);
+      });
+
+      document.querySelectorAll(".view-sheet-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const order = allOrders.find(x => x.id === btn.dataset.id);
+          if (order) openJobModal(order);
+        });
+      });
+
+      document.querySelectorAll(".delete-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          if (confirm(`Delete order ${btn.dataset.ref}? This cannot be undone.`)) {
+            await deleteDoc(doc(db, "nice_beverage_orders", btn.dataset.id));
+          }
+        });
+      });
+    }
+
+    // 7. Job Sheet / Waybill Modal
+    const jobModal = document.getElementById("jobModal");
+    function openJobModal(o) {
+      document.getElementById("modalBody").innerHTML = `
+        <div class="modal-grid">
+          <div><strong>Order Reference</strong>${escapeHtml(o.orderRefId)}</div>
+          <div><strong>Current Workflow Status</strong>${escapeHtml(o.status)}</div>
+          <div><strong>Client / Hotel Name</strong>${escapeHtml(o.clientName)}</div>
+          <div><strong>Contact Person & Phone</strong>${escapeHtml(o.contactPerson)} (${escapeHtml(o.phone)})</div>
+          <div><strong>Order Category</strong>${escapeHtml(o.orderType)}</div>
+          <div><strong>Product SKU & Quantity</strong>${Number(o.quantity).toLocaleString()} × ${escapeHtml(o.productSku)}</div>
+          <div><strong>Delivery Location</strong>${escapeHtml(o.deliveryLocation)}</div>
+          <div><strong>Preferred Delivery Date</strong>${escapeHtml(o.deliveryDate)}</div>
+          <div><strong>QA / ISO 22000 Batch Code</strong>${escapeHtml(o.batchCode || "Pending Assignment")}</div>
+          <div><strong>Artwork / Logo</strong>${o.logoUrl ? `<a href="${escapeHtml(o.logoUrl)}" target="_blank">View Uploaded Logo</a>` : "Standard Nice Label"}</div>
+        </div>
+        <div style="margin-top:0.85rem; background:var(--bg); padding:0.75rem; border-radius:8px; font-size:0.88rem;">
+          <strong style="display:block; font-size:0.75rem; color:var(--muted);">LABEL TEXT / SPECIAL DELIVERY INSTRUCTIONS</strong>
+          ${escapeHtml(o.notes || "None provided.")}
+        </div>
+        <div style="margin-top:1.25rem; display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.75rem; font-size:0.78rem; color:var(--muted); border-top:1px dashed #CBD5E1; padding-top:0.85rem;">
+          <div>QA Microbiology Sign-off:<br><br>______________________</div>
+          <div>Warehouse Dispatch:<br><br>______________________</div>
+          <div>Client Receiver Stamp:<br><br>______________________</div>
+        </div>
+      `;
+      jobModal.style.display = "flex";
+    }
+    document.getElementById("closeModalBtn").addEventListener("click", () => { jobModal.style.display = "none"; });
+    jobModal.addEventListener("click", (e) => { if (e.target === jobModal) jobModal.style.display = "none"; });
+
+    // 8. Category Tabs & Filter Listeners
+    document.querySelectorAll(".tab-btn").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeCategory = tab.dataset.category;
+        renderTable();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderTable);
+    document.getElementById("skuFilter").addEventListener("change", renderTable);
+    document.getElementById("statusFilter").addEventListener("change", renderTable);
+
+    // 9. Export Filtered Orders to CSV
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const rows = getFilteredOrders();
+      if (!rows.length) return alert("No orders to export.");
+      const headers = ["OrderRefID", "ClientName", "ContactPerson", "Phone", "Location", "Category", "ProductSKU", "Quantity", "DeliveryDate", "Status", "BatchCode", "Notes", "LogoURL"];
+      const csv = [
+        headers.join(","),
+        ...rows.map(r => [
+          r.orderRefId, r.clientName, r.contactPerson, r.phone, r.deliveryLocation,
+          r.orderType, r.productSku, r.quantity, r.deliveryDate, r.status,
+          r.batchCode || "", r.notes || "", r.logoUrl || ""
+        ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))
+      ].join("\n");
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `nice-beverage-orders-${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
