@@ -20,6 +20,7 @@
       --bg: #F8FAFC;
       --white: #FFFFFF;
       --success: #027A48;
+      --warn: #B54708;
       --radius: 12px;
       --shadow: 0 10px 25px rgba(27, 42, 122, 0.08);
     }
@@ -40,8 +41,8 @@
     .brand-text strong { display: block; color: var(--navy); font-size: 1.05rem; letter-spacing: 0.3px; }
     .brand-text span { font-size: 0.78rem; color: var(--muted); }
 
-    .nav-links { display: flex; gap: 1.5rem; align-items: center; }
-    .nav-links a { text-decoration: none; color: var(--dark); font-weight: 600; font-size: 0.92rem; }
+    .nav-links { display: flex; gap: 1.25rem; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--dark); font-weight: 600; font-size: 0.9rem; }
     .nav-links a:hover { color: var(--sky); }
 
     .btn {
@@ -55,6 +56,10 @@
     .btn-accent:hover { background: #007EB0; }
     .btn-outline { background: var(--white); color: var(--navy); border: 2px solid var(--navy); }
     .btn-outline:hover { background: var(--sky-light); }
+    .btn-danger { background: var(--red); color: var(--white); }
+    .btn-danger:hover { background: #B91C1C; }
+    .btn-success { background: var(--success); color: var(--white); }
+    .btn-success:hover { background: #065F46; }
 
     /* Hero Section */
     .hero {
@@ -90,7 +95,7 @@
 
     /* Sections */
     section { padding: 4rem 5%; max-width: 1200px; margin: 0 auto; }
-    .section-header { text-align: center; max-width: 700px; margin: 0 auto 2.5rem; }
+    .section-header { text-align: center; max-width: 720px; margin: 0 auto 2.5rem; }
     .section-header h2 { font-size: 1.95rem; color: var(--navy); margin-bottom: 0.5rem; }
     .section-header p { color: var(--muted); }
 
@@ -107,6 +112,8 @@
       border-radius: 6px; background: var(--sky-light); color: var(--navy); margin-bottom: 0.75rem; width: fit-content;
     }
     .sku-tag.branded { background: #FEF3C7; color: #92400E; }
+    .sku-tag.danger { background: #FEF3F2; color: #B42318; }
+    .sku-tag.success { background: #ECFDF3; color: #027A48; }
     .product-card h3 { font-size: 1.2rem; color: var(--navy); margin-bottom: 0.4rem; }
     .product-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem; }
     .specs { font-size: 0.85rem; background: var(--bg); padding: 0.75rem; border-radius: 8px; margin-bottom: 1.1rem; }
@@ -171,8 +178,61 @@
     .q-item h4 { color: var(--navy); margin-bottom: 0.3rem; font-size: 1rem; }
     .q-item p { font-size: 0.86rem; color: var(--muted); }
 
+    /* Client Care Hub (Tabs & Cards) */
+    .care-tabs {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-bottom: 1.75rem;
+    }
+    .care-tab {
+      padding: 0.7rem 1.2rem; border-radius: 999px; border: 2px solid var(--border);
+      background: var(--white); color: var(--navy); font-weight: 700; font-size: 0.9rem;
+      cursor: pointer; transition: 0.2s ease;
+    }
+    .care-tab.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+    .care-tab.active.tab-recall { background: var(--red); border-color: var(--red); }
+    .care-tab.active.tab-confirm { background: var(--success); border-color: var(--success); }
+
+    .care-panel {
+      display: none; background: var(--white); border-radius: var(--radius); padding: 2rem;
+      box-shadow: var(--shadow); border: 1px solid var(--border);
+    }
+    .care-panel.active { display: block; }
+
+    .care-split {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem; align-items: start;
+    }
+
+    .info-callout {
+      background: var(--bg); border-left: 4px solid var(--sky); padding: 1.25rem;
+      border-radius: 8px; font-size: 0.9rem;
+    }
+    .info-callout.danger { border-left-color: var(--red); background: #FEF3F2; }
+    .info-callout.success { border-left-color: var(--success); background: #ECFDF3; }
+    .info-callout h4 { color: var(--navy); margin-bottom: 0.4rem; }
+    .info-callout ul { padding-left: 1.2rem; color: var(--muted); margin-top: 0.4rem; }
+    .info-callout li { margin-bottom: 0.35rem; }
+
+    /* Customer Reviews Feed */
+    .reviews-list {
+      display: flex; flex-direction: column; gap: 0.9rem; max-height: 430px; overflow-y: auto;
+    }
+    .review-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 1rem;
+    }
+    .review-top {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem; gap: 0.5rem;
+    }
+    .review-stars { color: #D97706; font-weight: 800; letter-spacing: 1px; }
+    .review-meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.4rem; }
+    .review-text { font-size: 0.9rem; color: var(--dark); }
+
+    .checkbox-row {
+      display: flex; align-items: center; gap: 0.55rem; font-size: 0.88rem; color: var(--dark);
+      margin-bottom: 0.5rem; cursor: pointer;
+    }
+    .checkbox-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--navy); }
+
     /* Status Toast */
-    #statusBanner {
+    .status-banner {
       display: none; margin-top: 1rem; padding: 0.9rem 1rem; border-radius: 8px;
       font-weight: 600; font-size: 0.92rem;
     }
@@ -190,7 +250,7 @@
     .copyright { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 2rem; padding-top: 1rem; font-size: 0.82rem; }
 
     @media (max-width: 860px) {
-      .hero-grid, .portal-wrap { grid-template-columns: 1fr; }
+      .hero-grid, .portal-wrap, .care-split, .form-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
       .hero h1 { font-size: 2rem; }
     }
@@ -215,7 +275,8 @@
       <a href="#products">Products</a>
       <a href="#order-portal">Custom Branded Water</a>
       <a href="#track">Track Order</a>
-      <a href="#quality">ISO 22000 Quality</a>
+      <a href="#client-care">Delivery Sign-Off & QA</a>
+      <a href="#quality">ISO 22000</a>
     </div>
     <a href="#order-portal" class="btn btn-primary">Place Order</a>
   </nav>
@@ -231,7 +292,7 @@
         </p>
         <div class="hero-actions">
           <a href="#order-portal" class="btn btn-accent">Order Custom-Branded Water</a>
-          <a href="#products" class="btn btn-outline">View All 4 Product Lines</a>
+          <a href="#client-care" class="btn btn-outline">Confirm Delivery / Report Issue</a>
         </div>
       </div>
 
@@ -245,7 +306,7 @@
           <li><span>Jumbo Dispenser Jar (16 L)</span><strong>Returnable • Tamper-Sealed</strong></li>
         </ul>
         <div style="font-size:0.82rem; color:var(--success); font-weight:700;">
-          ● Firebase Cloud Order Sync Active
+          ● Firebase Cloud Order & QA Portal Active
         </div>
       </div>
     </div>
@@ -392,7 +453,7 @@
           Submit Order to Nice Beverage Dispatch
         </button>
 
-        <div id="statusBanner"></div>
+        <div id="statusBanner" class="status-banner"></div>
       </form>
 
       <!-- Live Label Mockup Preview -->
@@ -422,7 +483,7 @@
     </div>
   </section>
 
-  <!-- Order Tracking & ISO Quality Assurance -->
+  <!-- Order Tracking Section -->
   <section id="track">
     <div class="tracker-box">
       <div>
@@ -435,8 +496,314 @@
       </div>
       <div id="trackResult" style="width:100%; font-size:0.92rem; color:var(--yellow); font-weight:600;"></div>
     </div>
+  </section>
 
-    <div class="quality-strip" id="quality">
+  <!-- Client Delivery Approval, Damaged Product Recall & Customer Feedback Hub -->
+  <section id="client-care">
+    <div class="section-header">
+      <h2>Client Delivery Sign-Off, Quality Alert & Customer Feedback</h2>
+      <p>Confirm received quantities upon truck arrival, report damaged or defective batches for immediate ISO 22000 investigation, or share product reviews.</p>
+    </div>
+
+    <div class="care-tabs">
+      <button type="button" class="care-tab tab-confirm active" data-panel="panelConfirm">✅ Confirm Delivered Quantity</button>
+      <button type="button" class="care-tab tab-recall" data-panel="panelDamage">⚠️ Report Damaged Product / Recall Alert</button>
+      <button type="button" class="care-tab" data-panel="panelReview">⭐ Customer Product Reviews</button>
+      <button type="button" class="care-tab" data-panel="panelJars">🔄 16L Jar Return & Standing Schedule</button>
+    </div>
+
+    <!-- PANEL 1: Delivery Receipt & Quantity Approval -->
+    <div class="care-panel active" id="panelConfirm">
+      <div class="care-split">
+        <form id="confirmDeliveryForm">
+          <span class="sku-tag success">Client Goods-Received Approval</span>
+          <h3 style="color:var(--navy); margin-bottom:0.75rem;">Approve Delivered Quantity & Condition</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="confOrderId">Order Reference ID *</label>
+              <div style="display:flex; gap:0.5rem;">
+                <input type="text" id="confOrderId" placeholder="NBF-XXXXXX" required />
+                <button type="button" id="lookupOrderBtn" class="btn btn-outline" style="white-space:nowrap;">Verify ID</button>
+              </div>
+              <small id="confOrderHint" style="color:var(--muted);">Click Verify ID to load your ordered quantity.</small>
+            </div>
+
+            <div class="form-group">
+              <label for="confReceiverName">Receiving Officer Name & Title *</label>
+              <input type="text" id="confReceiverName" placeholder="e.g., Sarah Lado (Storekeeper)" required />
+            </div>
+
+            <div class="form-group">
+              <label for="confQtyOrdered">Quantity Ordered (Cartons/Jars) *</label>
+              <input type="number" id="confQtyOrdered" min="1" placeholder="e.g., 50" required />
+            </div>
+
+            <div class="form-group">
+              <label for="confQtyReceived">Actual Quantity Delivered *</label>
+              <input type="number" id="confQtyReceived" min="0" placeholder="e.g., 50" required />
+            </div>
+
+            <div class="form-group">
+              <label for="confCondition">Packaging & Tamper-Seal Condition *</label>
+              <select id="confCondition" required>
+                <option value="100% Intact & Accepted">100% Intact — Seals & Shrink-Wrap Good</option>
+                <option value="Partial Shortage Noted">Partial Shortage — Less Than Ordered</option>
+                <option value="Minor Transit Scuffs (Accepted)">Minor Transit Scuffs — Bottles Intact</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="confDriverRef">Driver Name / Truck Plate (Optional)</label>
+              <input type="text" id="confDriverRef" placeholder="e.g., SSD 412B" />
+            </div>
+
+            <div class="form-group full">
+              <label class="checkbox-row">
+                <input type="checkbox" id="confSignOffCheck" required />
+                <span>I confirm that the above quantity was physically counted and received on behalf of the client organization.</span>
+              </label>
+            </div>
+
+            <div class="form-group full">
+              <label for="confRemarks">Delivery Remarks / Shortage Notes</label>
+              <textarea id="confRemarks" rows="2" placeholder="Optional notes on delivery timing, batch code on cartons, or missing units..."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" id="confSubmitBtn" class="btn btn-success" style="width:100%; padding:0.8rem;">
+            Submit Official Delivery Approval
+          </button>
+          <div id="confStatusBanner" class="status-banner"></div>
+        </form>
+
+        <div class="info-callout success">
+          <h4>Why Digital Delivery Approval Matters</h4>
+          <p>Submitting your delivery sign-off updates Nice Beverage's dispatch ledger in real time:</p>
+          <ul>
+            <li><strong>Instant Invoice Reconciliation:</strong> Confirms exact cartons/jars received by your storekeeper or F&B manager.</li>
+            <li><strong>Shortage Protection:</strong> If delivered quantity is lower than ordered, dispatch automatically schedules a balance top-up.</li>
+            <li><strong>Batch Traceability Closure:</strong> Links your delivery receipt to the factory's ISO 22000 batch release log.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 2: Damaged Product & Recall Initiation -->
+    <div class="care-panel" id="panelDamage">
+      <div class="care-split">
+        <form id="damageReportForm">
+          <span class="sku-tag danger">ISO 22000 Non-Conformance & Recall Desk</span>
+          <h3 style="color:var(--red); margin-bottom:0.75rem;">Report Damaged, Leaking, or Defective Product</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="dmgClientName">Hotel / Company / Customer Name *</label>
+              <input type="text" id="dmgClientName" placeholder="e.g., Crown Hotel Juba" required />
+            </div>
+
+            <div class="form-group">
+              <label for="dmgPhone">Contact Phone / WhatsApp *</label>
+              <input type="tel" id="dmgPhone" placeholder="+211 9XX XXX XXX" required />
+            </div>
+
+            <div class="form-group">
+              <label for="dmgOrderRef">Order ID (if known)</label>
+              <input type="text" id="dmgOrderRef" placeholder="e.g., NBF-482910" />
+            </div>
+
+            <div class="form-group">
+              <label for="dmgBatchCode">Printed Batch Code / Production Date *</label>
+              <input type="text" id="dmgBatchCode" placeholder="Printed on bottle neck/cap (e.g., B-2612)" required />
+            </div>
+
+            <div class="form-group">
+              <label for="dmgSku">Affected Product Line *</label>
+              <select id="dmgSku" required>
+                <option value="600mL Still Water (24-Pack)">600 mL Still Water (24-Pack)</option>
+                <option value="1500mL Still Water (12-Pack)">1500 mL Still Water (12-Pack)</option>
+                <option value="450mL Sparkling Carbonated Water (24-Pack)">450 mL Sparkling Water (24-Pack)</option>
+                <option value="16 Litres Jumbo Returnable Jar">16 Litres Jumbo Jar</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="dmgAffectedQty">Number of Damaged Bottles / Jars *</label>
+              <input type="number" id="dmgAffectedQty" min="1" placeholder="e.g., 12" required />
+            </div>
+
+            <div class="form-group">
+              <label for="dmgIssueType">Defect / Damage Category *</label>
+              <select id="dmgIssueType" required>
+                <option value="Leaking Cap / Broken Tamper Seal">Leaking Cap / Broken Tamper Seal</option>
+                <option value="Crushed Carton / Punctured Bottle">Crushed Carton / Punctured Bottle in Transit</option>
+                <option value="Label Print / Adhesion Defect">Custom Label Print or Glue Defect</option>
+                <option value="Low Carbonation (Sparkling)">Low Carbonation (450mL Sparkling)</option>
+                <option value="Odor / Taste / Particulate (Recall Trigger)">Odor, Taste, or Visible Particle (Urgent QA)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="dmgSeverity">Severity & Action Requested *</label>
+              <select id="dmgSeverity" required>
+                <option value="Replacement Needed (Transit Damage)">Replacement Needed — Transit Damage</option>
+                <option value="Quarantine & QA Lab Inspection">Quarantine Batch & Request QA Inspection</option>
+                <option value="CRITICAL — Initiate Batch Recall">CRITICAL — Potential Food Safety / Recall</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="dmgPhoto">Upload Photo of Defect & Batch Code (Recommended)</label>
+              <input type="file" id="dmgPhoto" accept="image/*" />
+            </div>
+
+            <div class="form-group full">
+              <label for="dmgDescription">Detailed Description of Issue *</label>
+              <textarea id="dmgDescription" rows="2" placeholder="Describe what happened, storage conditions, and whether affected packs are isolated..." required></textarea>
+            </div>
+          </div>
+
+          <button type="submit" id="dmgSubmitBtn" class="btn btn-danger" style="width:100%; padding:0.8rem;">
+            Log Quality Incident & Alert QA Team
+          </button>
+          <div id="dmgStatusBanner" class="status-banner"></div>
+        </form>
+
+        <div class="info-callout danger">
+          <h4>Immediate Containment & Recall Protocol</h4>
+          <p>Nice Beverage's Food Safety Team treats batch defects under ISO 22000:2018 traceability rules:</p>
+          <ul>
+            <li><strong>Step 1 — Hold Affected Stock:</strong> Keep damaged or suspect bottles separated from guest/retail service.</li>
+            <li><strong>Step 2 — Record Batch Code:</strong> Check the inkjet date/batch stamp on the bottle shoulder or cap.</li>
+            <li><strong>Step 3 — QA Trace & Recall:</strong> Our Microbiologist & QA Coordinator trace all deliveries from that batch code to arrange replacement or full batch recall within Juba.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 3: Customer Reviews & Product Comments -->
+    <div class="care-panel" id="panelReview">
+      <div class="care-split">
+        <form id="reviewForm">
+          <span class="sku-tag">Voice of Our Customers</span>
+          <h3 style="color:var(--navy); margin-bottom:0.75rem;">Rate Our Water Quality, Labeling & Delivery</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="revName">Your Name / Hotel / Business *</label>
+              <input type="text" id="revName" placeholder="e.g., James Wani — Imperial Plaza" required />
+            </div>
+
+            <div class="form-group">
+              <label for="revProduct">Product Reviewed *</label>
+              <select id="revProduct" required>
+                <option value="Custom Hotel-Branded Bottles">Custom Hotel-Branded Bottles</option>
+                <option value="600mL Still Water">600 mL Still Water</option>
+                <option value="1500mL Still Water">1500 mL Still Water</option>
+                <option value="450mL Sparkling Water">450 mL Sparkling Water</option>
+                <option value="16L Jumbo Dispenser Jar">16 L Jumbo Dispenser Jar</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="revRating">Overall Rating *</label>
+              <select id="revRating" required>
+                <option value="5">★★★★★ (5/5) — Excellent Taste, Seal & Service</option>
+                <option value="4">★★★★☆ (4/5) — Very Good Quality</option>
+                <option value="3">★★★☆☆ (3/5) — Satisfactory</option>
+                <option value="2">★★☆☆☆ (2/5) — Needs Improvement</option>
+                <option value="1">★☆☆☆☆ (1/5) — Poor Experience</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="revComment">Your Comment / Suggestion *</label>
+              <textarea id="revComment" rows="3" placeholder="Tell us about water crispness, custom label print finish, delivery punctuality, or new bottle sizes you'd like..." required></textarea>
+            </div>
+          </div>
+
+          <button type="submit" id="revSubmitBtn" class="btn btn-primary" style="width:100%; padding:0.8rem;">
+            Post Customer Feedback
+          </button>
+          <div id="revStatusBanner" class="status-banner"></div>
+        </form>
+
+        <div>
+          <h4 style="color:var(--navy); margin-bottom:0.75rem;">Recent Client Feedback in Juba</h4>
+          <div class="reviews-list" id="reviewsFeed">
+            <div class="review-card">
+              <div class="review-top">
+                <strong>Hospitality Procurement Partner</strong>
+                <span class="review-stars">★★★★★</span>
+              </div>
+              <div class="review-meta">Custom Hotel-Branded Bottles • Juba</div>
+              <p class="review-text">Crisp taste and clean waterproof label finish for our guest rooms and conference hall.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 4: 16L Jumbo Jar Return & Standing Order -->
+    <div class="care-panel" id="panelJars">
+      <div class="care-split">
+        <form id="jarReturnForm">
+          <span class="sku-tag">Circular Packaging & Fleet Routing</span>
+          <h3 style="color:var(--navy); margin-bottom:0.75rem;">16L Jumbo Empty Jar Pickup / Standing Schedule</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="jarClientName">Office / Hotel / Residence Name *</label>
+              <input type="text" id="jarClientName" placeholder="e.g., UNMISS Compound / Office" required />
+            </div>
+
+            <div class="form-group">
+              <label for="jarPhone">Phone / WhatsApp *</label>
+              <input type="tel" id="jarPhone" placeholder="+211 9XX XXX XXX" required />
+            </div>
+
+            <div class="form-group">
+              <label for="jarLocation">Pickup / Delivery Location *</label>
+              <input type="text" id="jarLocation" placeholder="e.g., Kololo / Thongpiny" required />
+            </div>
+
+            <div class="form-group">
+              <label for="jarEmptyCount">Empty 16L Jars Ready for Return *</label>
+              <input type="number" id="jarEmptyCount" min="0" value="10" required />
+            </div>
+
+            <div class="form-group">
+              <label for="jarFullRefillCount">Full 16L Jars Needed on Swap</label>
+              <input type="number" id="jarFullRefillCount" min="0" value="10" />
+            </div>
+
+            <div class="form-group">
+              <label for="jarFrequency">Delivery Frequency Preference</label>
+              <select id="jarFrequency">
+                <option value="One-Time Pickup / Swap">One-Time Pickup / Swap</option>
+                <option value="Weekly Standing Delivery">Weekly Standing Delivery</option>
+                <option value="Bi-Weekly Standing Delivery">Bi-Weekly Standing Delivery</option>
+                <option value="Monthly Contract Supply">Monthly Contract Supply</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" id="jarSubmitBtn" class="btn btn-accent" style="width:100%; padding:0.8rem;">
+            Schedule Jar Pickup / Standing Supply
+          </button>
+          <div id="jarStatusBanner" class="status-banner"></div>
+        </form>
+
+        <div class="info-callout">
+          <h4>16L Returnable Jar Hygiene & Deposit Care</h4>
+          <ul>
+            <li><strong>Sanitization Standard:</strong> Every returned 16L polycarbonate jar undergoes external brushing, hot alkaline wash, ozonated rinse, and heat-shrink tamper sealing.</li>
+            <li><strong>Keep Jars Clean:</strong> Please store empty jars indoors away from chemicals or fuels so they remain eligible for immediate swap credit.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ISO Quality Assurance Strip -->
+  <section id="quality" style="padding-top:0;">
+    <div class="quality-strip">
       <div class="q-item">
         <h4>ISO 22000:2018 Food Safety</h4>
         <p>Strict Prerequisite Programs (PRPs), hygiene zoning, and HACCP controls across every bottling line.</p>
@@ -491,12 +858,13 @@
     </div>
   </footer>
 
-  <!-- Firebase SDK Initialization & Live Order Logic -->
+  <!-- Firebase SDK Initialization & Live Order + Client Care Logic -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
     import {
-      getFirestore, collection, addDoc, query, where, getDocs, serverTimestamp
+      getFirestore, collection, addDoc, query, where, getDocs, updateDoc, doc,
+      orderBy, limit, onSnapshot, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
     import {
       getStorage, ref, uploadBytes, getDownloadURL
@@ -504,7 +872,6 @@
 
     const LOGO_ASSET = "8dc7ec3f-6946-44e2-893b-467ac68f4a67.png";
 
-    // Your web app's Firebase configuration
     const firebaseConfig = {
       apiKey: "AIzaSyCgp8-ti1yHSw76wL59EJ6qUuySNqUaIDk",
       authDomain: "venx-online-market.firebaseapp.com",
@@ -515,11 +882,20 @@
       measurementId: "G-3FD3JKZRVE"
     };
 
-    // Initialize Firebase, Analytics, Firestore & Storage
     const app = initializeApp(firebaseConfig);
     const analytics = getAnalytics(app);
     const db = getFirestore(app);
     const storage = getStorage(app);
+
+    function escapeHtml(str = "") {
+      return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function showBanner(el, ok, htmlMsg) {
+      el.className = "status-banner " + (ok ? "status-ok" : "status-err");
+      el.innerHTML = htmlMsg;
+      el.style.display = "block";
+    }
 
     // 1. Quick-select product buttons scroll to form & pre-select SKU
     document.querySelectorAll(".select-sku").forEach(btn => {
@@ -566,7 +942,6 @@
         const orderRefId = "NBF-" + Math.floor(100000 + Math.random() * 900000);
         let logoDownloadUrl = "";
 
-        // Upload hotel/company logo if attached
         const logoFile = logoInput.files[0];
         if (logoFile) {
           const storageRef = ref(storage, `nice-beverages/brand-logos/${orderRefId}-${logoFile.name}`);
@@ -574,7 +949,6 @@
           logoDownloadUrl = await getDownloadURL(snapshot.ref);
         }
 
-        // Save order document in Firestore collection 'nice_beverage_orders'
         await addDoc(collection(db, "nice_beverage_orders"), {
           orderRefId,
           clientName: clientInput.value.trim(),
@@ -591,18 +965,22 @@
           createdAt: serverTimestamp()
         });
 
-        statusBanner.className = "status-ok";
-        statusBanner.innerHTML = `✅ Order Received! Your Tracking ID is <strong>${orderRefId}</strong>. Save this code to track dispatch progress.`;
-        statusBanner.style.display = "block";
+        showBanner(
+          statusBanner,
+          true,
+          `✅ Order Received! Your Tracking ID is <strong>${orderRefId}</strong>. Save this code to track dispatch progress and confirm delivery.`
+        );
         orderForm.reset();
         previewTitle.textContent = "YOUR HOTEL NAME";
         previewLogoImg.style.display = "";
         previewLogoImg.src = LOGO_ASSET;
       } catch (err) {
         console.error(err);
-        statusBanner.className = "status-err";
-        statusBanner.textContent = "⚠️ Could not submit order. Please check your internet connection and Firebase Firestore/Storage rules.";
-        statusBanner.style.display = "block";
+        showBanner(
+          statusBanner,
+          false,
+          "⚠️ Could not submit order. Please check your internet connection and Firebase Firestore/Storage rules."
+        );
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = "Submit Order to Nice Beverage Dispatch";
@@ -625,10 +1003,261 @@
           trackResult.textContent = `No order found matching ${code}. Check the ID and try again.`;
         } else {
           const data = snap.docs[0].data();
-          trackResult.textContent = `Order ${data.orderRefId} (${data.clientName} — ${data.quantity}x ${data.productSku}): Status = ${data.status}`;
+          const batchInfo = data.batchCode ? ` | Batch #${data.batchCode}` : "";
+          trackResult.textContent = `Order ${data.orderRefId} (${data.clientName} — ${data.quantity}x ${data.productSku}): Status = ${data.status}${batchInfo}`;
         }
       } catch (err) {
         trackResult.textContent = "Error checking order status. Verify Firestore read permissions.";
+      }
+    });
+
+    // 5. Client Care Hub Tab Switcher
+    document.querySelectorAll(".care-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".care-tab").forEach(t => t.classList.remove("active"));
+        document.querySelectorAll(".care-panel").forEach(p => p.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.panel).classList.add("active");
+      });
+    });
+
+    // 6. Delivery Receipt & Quantity Approval Logic
+    let matchedOrderDocId = null;
+
+    document.getElementById("lookupOrderBtn").addEventListener("click", async () => {
+      const code = document.getElementById("confOrderId").value.trim().toUpperCase();
+      const hint = document.getElementById("confOrderHint");
+      if (!code) {
+        hint.textContent = "Enter an Order ID first (e.g., NBF-123456).";
+        return;
+      }
+      hint.textContent = "Looking up order...";
+      try {
+        const q = query(collection(db, "nice_beverage_orders"), where("orderRefId", "==", code));
+        const snap = await getDocs(q);
+        if (snap.empty) {
+          matchedOrderDocId = null;
+          hint.style.color = "#B42318";
+          hint.textContent = `Order ${code} not found — you can still submit manual confirmation.`;
+        } else {
+          matchedOrderDocId = snap.docs[0].id;
+          const d = snap.docs[0].data();
+          document.getElementById("confQtyOrdered").value = d.quantity || "";
+          document.getElementById("confQtyReceived").value = d.quantity || "";
+          hint.style.color = "#027A48";
+          hint.textContent = `Found: ${d.clientName} • ${d.quantity} × ${d.productSku}`;
+        }
+      } catch (err) {
+        hint.textContent = "Could not look up order automatically.";
+      }
+    });
+
+    const confirmForm = document.getElementById("confirmDeliveryForm");
+    const confStatusBanner = document.getElementById("confStatusBanner");
+    const confSubmitBtn = document.getElementById("confSubmitBtn");
+
+    confirmForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      confSubmitBtn.disabled = true;
+      confSubmitBtn.textContent = "Recording Delivery Approval...";
+      confStatusBanner.style.display = "none";
+
+      try {
+        const orderRefId = document.getElementById("confOrderId").value.trim().toUpperCase();
+        const qtyOrdered = Number(document.getElementById("confQtyOrdered").value);
+        const qtyReceived = Number(document.getElementById("confQtyReceived").value);
+        const receiverName = document.getElementById("confReceiverName").value.trim();
+        const condition = document.getElementById("confCondition").value;
+        const driverRef = document.getElementById("confDriverRef").value.trim();
+        const remarks = document.getElementById("confRemarks").value.trim();
+
+        await addDoc(collection(db, "nice_beverage_delivery_confirmations"), {
+          orderRefId,
+          receiverName,
+          qtyOrdered,
+          qtyReceived,
+          variance: qtyReceived - qtyOrdered,
+          condition,
+          driverRef,
+          remarks,
+          confirmedAt: serverTimestamp()
+        });
+
+        // If we haven't looked up the doc ID yet, try resolving it now so the main order updates too
+        let targetId = matchedOrderDocId;
+        if (!targetId) {
+          const q = query(collection(db, "nice_beverage_orders"), where("orderRefId", "==", orderRefId));
+          const snap = await getDocs(q);
+          if (!snap.empty) targetId = snap.docs[0].id;
+        }
+
+        if (targetId) {
+          const newStatus = qtyReceived >= qtyOrdered
+            ? "Delivered & Client Verified"
+            : `Delivered (Partial: ${qtyReceived}/${qtyOrdered} Verified)`;
+          await updateDoc(doc(db, "nice_beverage_orders", targetId), {
+            status: newStatus,
+            clientVerifiedBy: receiverName,
+            qtyDeliveredVerified: qtyReceived,
+            deliveryCondition: condition,
+            clientVerifiedAt: serverTimestamp()
+          });
+        }
+
+        showBanner(
+          confStatusBanner,
+          true,
+          `✅ Delivery Sign-Off Recorded for <strong>${escapeHtml(orderRefId)}</strong> (${qtyReceived} of ${qtyOrdered} units confirmed by ${escapeHtml(receiverName)}).`
+        );
+        confirmForm.reset();
+        matchedOrderDocId = null;
+        document.getElementById("confOrderHint").textContent = "Click Verify ID to load your ordered quantity.";
+      } catch (err) {
+        console.error(err);
+        showBanner(confStatusBanner, false, "⚠️ Unable to save delivery confirmation. Please check your connection.");
+      } finally {
+        confSubmitBtn.disabled = false;
+        confSubmitBtn.textContent = "Submit Official Delivery Approval";
+      }
+    });
+
+    // 7. Damaged Product & Recall Alert Submission
+    const damageForm = document.getElementById("damageReportForm");
+    const dmgStatusBanner = document.getElementById("dmgStatusBanner");
+    const dmgSubmitBtn = document.getElementById("dmgSubmitBtn");
+
+    damageForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      dmgSubmitBtn.disabled = true;
+      dmgSubmitBtn.textContent = "Logging Incident with QA Lab...";
+      dmgStatusBanner.style.display = "none";
+
+      try {
+        const incidentId = "INC-" + Math.floor(100000 + Math.random() * 900000);
+        let photoUrl = "";
+        const photoFile = document.getElementById("dmgPhoto").files[0];
+
+        if (photoFile) {
+          const storageRef = ref(storage, `nice-beverages/quality-incidents/${incidentId}-${photoFile.name}`);
+          const snap = await uploadBytes(storageRef, photoFile);
+          photoUrl = await getDownloadURL(snap.ref);
+        }
+
+        await addDoc(collection(db, "nice_beverage_quality_incidents"), {
+          incidentId,
+          clientName: document.getElementById("dmgClientName").value.trim(),
+          phone: document.getElementById("dmgPhone").value.trim(),
+          orderRefId: document.getElementById("dmgOrderRef").value.trim().toUpperCase(),
+          batchCode: document.getElementById("dmgBatchCode").value.trim().toUpperCase(),
+          productSku: document.getElementById("dmgSku").value,
+          affectedQty: Number(document.getElementById("dmgAffectedQty").value),
+          issueType: document.getElementById("dmgIssueType").value,
+          severity: document.getElementById("dmgSeverity").value,
+          description: document.getElementById("dmgDescription").value.trim(),
+          photoUrl,
+          qaStatus: "Open — Under QA Investigation",
+          reportedAt: serverTimestamp()
+        });
+
+        showBanner(
+          dmgStatusBanner,
+          true,
+          `🚨 Quality Incident Logged! Ticket ID: <strong>${incidentId}</strong>. Please isolate the affected batch; Nice Beverage QA & Dispatch will contact you shortly.`
+        );
+        damageForm.reset();
+      } catch (err) {
+        console.error(err);
+        showBanner(dmgStatusBanner, false, "⚠️ Failed to submit quality incident. Please check connection or call factory dispatch.");
+      } finally {
+        dmgSubmitBtn.disabled = false;
+        dmgSubmitBtn.textContent = "Log Quality Incident & Alert QA Team";
+      }
+    });
+
+    // 8. Customer Product Reviews (Submit + Live Feed)
+    const reviewForm = document.getElementById("reviewForm");
+    const revStatusBanner = document.getElementById("revStatusBanner");
+    const revSubmitBtn = document.getElementById("revSubmitBtn");
+    const reviewsFeed = document.getElementById("reviewsFeed");
+
+    reviewForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      revSubmitBtn.disabled = true;
+      revSubmitBtn.textContent = "Posting Feedback...";
+      revStatusBanner.style.display = "none";
+
+      try {
+        await addDoc(collection(db, "nice_beverage_reviews"), {
+          reviewerName: document.getElementById("revName").value.trim(),
+          productReviewed: document.getElementById("revProduct").value,
+          rating: Number(document.getElementById("revRating").value),
+          comment: document.getElementById("revComment").value.trim(),
+          createdAt: serverTimestamp()
+        });
+
+        showBanner(revStatusBanner, true, "✅ Thank you! Your feedback has been shared with Nice Beverage Quality & Sales.");
+        reviewForm.reset();
+      } catch (err) {
+        console.error(err);
+        showBanner(revStatusBanner, false, "⚠️ Could not post review right now.");
+      } finally {
+        revSubmitBtn.disabled = false;
+        revSubmitBtn.textContent = "Post Customer Feedback";
+      }
+    });
+
+    // Live listener for recent customer reviews
+    const reviewsQuery = query(collection(db, "nice_beverage_reviews"), orderBy("createdAt", "desc"), limit(12));
+    onSnapshot(reviewsQuery, (snap) => {
+      if (snap.empty) return;
+      reviewsFeed.innerHTML = snap.docs.map(d => {
+        const r = d.data();
+        const stars = "★".repeat(Math.min(5, Math.max(1, r.rating || 5))) + "☆".repeat(Math.max(0, 5 - (r.rating || 5)));
+        const dateStr = r.createdAt?.toDate ? r.createdAt.toDate().toLocaleDateString() : "Recent";
+        return `
+          <div class="review-card">
+            <div class="review-top">
+              <strong>${escapeHtml(r.reviewerName)}</strong>
+              <span class="review-stars">${stars}</span>
+            </div>
+            <div class="review-meta">${escapeHtml(r.productReviewed)} • ${dateStr}</div>
+            <p class="review-text">${escapeHtml(r.comment)}</p>
+          </div>
+        `;
+      }).join("");
+    });
+
+    // 9. 16L Jumbo Jar Return & Standing Delivery Schedule
+    const jarForm = document.getElementById("jarReturnForm");
+    const jarStatusBanner = document.getElementById("jarStatusBanner");
+    const jarSubmitBtn = document.getElementById("jarSubmitBtn");
+
+    jarForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      jarSubmitBtn.disabled = true;
+      jarSubmitBtn.textContent = "Scheduling Pickup...";
+      jarStatusBanner.style.display = "none";
+
+      try {
+        await addDoc(collection(db, "nice_beverage_jar_returns"), {
+          clientName: document.getElementById("jarClientName").value.trim(),
+          phone: document.getElementById("jarPhone").value.trim(),
+          location: document.getElementById("jarLocation").value.trim(),
+          emptyJarsCount: Number(document.getElementById("jarEmptyCount").value),
+          fullRefillCount: Number(document.getElementById("jarFullRefillCount").value || 0),
+          frequency: document.getElementById("jarFrequency").value,
+          status: "Scheduled for Fleet Route",
+          createdAt: serverTimestamp()
+        });
+
+        showBanner(jarStatusBanner, true, "✅ 16L Jumbo Jar pickup/refill request logged with Nice Beverage fleet dispatch.");
+        jarForm.reset();
+      } catch (err) {
+        console.error(err);
+        showBanner(jarStatusBanner, false, "⚠️ Unable to schedule jar pickup right now.");
+      } finally {
+        jarSubmitBtn.disabled = false;
+        jarSubmitBtn.textContent = "Schedule Jar Pickup / Standing Supply";
       }
     });
   </script>
