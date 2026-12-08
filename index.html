@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nice Beverage & Food Stuff Factory | Pure & Custom-Branded Water Juba</title>
   <meta name="description" content="Order 600mL, 1500mL, 450mL Sparkling, and 16L Jumbo packaged drinking water or custom hotel-branded water bottles in Juba, South Sudan." />
+  <link rel="icon" type="image/png" href="8dc7ec3f-6946-44e2-893b-467ac68f4a67.png" />
 
   <style>
     :root {
@@ -200,8 +201,11 @@
   <!-- Top Navigation -->
   <nav>
     <a href="#" class="brand">
-      <!-- Save your uploaded logo file as nice-logo.png in the same folder -->
-      <img src="nice-logo.png" alt="Nice Beverage & Food Stuff Factory Logo" />
+      <img
+        src="8dc7ec3f-6946-44e2-893b-467ac68f4a67.png"
+        alt="Nice Beverage & Food Stuff Factory Logo"
+        onerror="this.style.display='none';"
+      />
       <div class="brand-text">
         <strong>NICE BEVERAGE & FOOD STUFF</strong>
         <span>Kator, Juba • South Sudan</span>
@@ -400,7 +404,12 @@
         <div class="bottle-mockup">
           <div class="bottle-cap"></div>
           <div class="bottle-label">
-            <img id="previewLogoImg" src="nice-logo.png" alt="Label Logo Preview" />
+            <img
+              id="previewLogoImg"
+              src="8dc7ec3f-6946-44e2-893b-467ac68f4a67.png"
+              alt="Label Logo Preview"
+              onerror="this.style.display='none';"
+            />
             <div class="client-title" id="previewClientTitle">YOUR HOTEL NAME</div>
             <div class="bottled-by">Purified & Bottled by Nice Beverage Co. Ltd.</div>
           </div>
@@ -451,7 +460,12 @@
   <footer>
     <div class="footer-grid">
       <div>
-        <img src="nice-logo.png" alt="Nice Beverage Logo" style="height:55px; background:#fff; padding:6px; border-radius:8px; margin-bottom:0.75rem;" />
+        <img
+          src="8dc7ec3f-6946-44e2-893b-467ac68f4a67.png"
+          alt="Nice Beverage Logo"
+          onerror="this.style.display='none';"
+          style="height:55px; background:#fff; padding:6px; border-radius:8px; margin-bottom:0.75rem;"
+        />
         <p><strong>Nice Beverage & Food Stuff Factory Co. Ltd.</strong><br />Manufacturers of pure still, sparkling, and custom-branded packaged drinking water.</p>
       </div>
       <div>
@@ -487,6 +501,8 @@
     import {
       getStorage, ref, uploadBytes, getDownloadURL
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-storage.js";
+
+    const LOGO_ASSET = "8dc7ec3f-6946-44e2-893b-467ac68f4a67.png";
 
     // Your web app's Firebase configuration
     const firebaseConfig = {
@@ -527,7 +543,10 @@
       const file = e.target.files[0];
       if (file && file.type.startsWith("image/")) {
         const reader = new FileReader();
-        reader.onload = (ev) => { previewLogoImg.src = ev.target.result; };
+        reader.onload = (ev) => {
+          previewLogoImg.style.display = "";
+          previewLogoImg.src = ev.target.result;
+        };
         reader.readAsDataURL(file);
       }
     });
@@ -577,7 +596,8 @@
         statusBanner.style.display = "block";
         orderForm.reset();
         previewTitle.textContent = "YOUR HOTEL NAME";
-        previewLogoImg.src = "nice-logo.png";
+        previewLogoImg.style.display = "";
+        previewLogoImg.src = LOGO_ASSET;
       } catch (err) {
         console.error(err);
         statusBanner.className = "status-err";
