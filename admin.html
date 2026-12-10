@@ -84,6 +84,13 @@
 
     main { max-width: 1400px; margin: 0 auto; padding: 1.75rem 4% 3rem; }
 
+    /* Diagnostic Banner */
+    #diagBanner {
+      display: none; background: #FEF3F2; color: #B42318; border: 1px solid #FECDCA;
+      padding: 0.85rem 1.1rem; border-radius: var(--radius); margin-bottom: 1.25rem;
+      font-size: 0.88rem; font-weight: 600;
+    }
+
     /* Master Module Switcher */
     .module-nav {
       display: flex; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 1.5rem;
@@ -228,17 +235,36 @@
 </head>
 <body>
 
-  <!-- Staff Access Gate -->
+  <!-- Staff Access Gate (Runs immediately before external module scripts) -->
   <div id="authGate">
     <div class="auth-card">
       <img src="8dc7ec3f-6946-44e2-893b-467ac68f4a67.png" alt="Nice Beverage Logo" onerror="this.style.display='none';" />
       <h2>Factory Dispatch & QA Portal</h2>
       <p>Enter Nice Beverage staff access PIN to view and manage customer orders, delivery approvals, and QA alerts.</p>
-      <input type="password" id="pinInput" placeholder="Enter Staff PIN" />
-      <button class="btn btn-primary" id="unlockBtn" style="width:100%; padding:0.75rem;">Unlock Dashboard</button>
-      <p id="pinError" style="color:#E31E24; font-size:0.82rem; margin-top:0.65rem; display:none;">Incorrect PIN. Try again.</p>
+      <input type="password" id="pinInput" placeholder="Enter Staff PIN (NBF2026)" onkeydown="if(event.key==='Enter') window.unlockNbfAdmin();" />
+      <button type="button" class="btn btn-primary" id="unlockBtn" onclick="window.unlockNbfAdmin();" style="width:100%; padding:0.75rem;">Unlock Dashboard</button>
+      <p id="pinError" style="color:#E31E24; font-size:0.82rem; margin-top:0.65rem; display:none;">Incorrect PIN. Enter NBF2026 and try again.</p>
     </div>
   </div>
+
+  <!-- Immediate Non-Module Gate Script (Guaranteed to run even offline) -->
+  <script>
+    window.NBF_STAFF_PIN = "NBF2026";
+    if (sessionStorage.getItem("nbf_admin_unlocked") === "true") {
+      document.getElementById("authGate").style.display = "none";
+    }
+    window.unlockNbfAdmin = function () {
+      var val = (document.getElementById("pinInput").value || "").trim();
+      var err = document.getElementById("pinError");
+      if (val === window.NBF_STAFF_PIN) {
+        sessionStorage.setItem("nbf_admin_unlocked", "true");
+        document.getElementById("authGate").style.display = "none";
+        err.style.display = "none";
+      } else {
+        err.style.display = "block";
+      }
+    };
+  </script>
 
   <!-- Top Navigation -->
   <header>
@@ -250,13 +276,15 @@
       </div>
     </div>
     <div class="header-actions">
-      <span class="live-pill">● Live Firestore Sync</span>
-      <button class="btn btn-yellow" id="exportCsvBtn">Export Orders CSV</button>
+      <span class="live-pill" id="syncBadge">● Connecting to Cloud...</span>
+      <button type="button" class="btn btn-yellow" id="exportCsvBtn">Export Orders CSV</button>
       <a href="index.html" class="btn btn-outline">Open Client Portal ↗</a>
     </div>
   </header>
 
   <main>
+    <div id="diagBanner"></div>
+
     <!-- KPI Summary Cards -->
     <div class="kpi-grid">
       <div class="kpi-card">
@@ -288,32 +316,30 @@
 
     <!-- Master Workspace Switcher -->
     <div class="module-nav">
-      <button class="mod-btn active" data-module="modOrders">
+      <button type="button" class="mod-btn active" data-module="modOrders">
         📦 Orders & Bottling Queue <span class="mod-count" id="cntOrders">0</span>
       </button>
-      <button class="mod-btn mod-confirm" data-module="modConfirmations">
+      <button type="button" class="mod-btn mod-confirm" data-module="modConfirmations">
         ✅ Client Delivery Approvals <span class="mod-count" id="cntConfirmations">0</span>
       </button>
-      <button class="mod-btn mod-incident" data-module="modIncidents">
+      <button type="button" class="mod-btn mod-incident" data-module="modIncidents">
         ⚠️ Damaged Product / Recall QA <span class="mod-count" id="cntIncidents">0</span>
       </button>
-      <button class="mod-btn" data-module="modReviews">
+      <button type="button" class="mod-btn" data-module="modReviews">
         ⭐ Customer Reviews <span class="mod-count" id="cntReviews">0</span>
       </button>
-      <button class="mod-btn" data-module="modJars">
+      <button type="button" class="mod-btn" data-module="modJars">
         🔄 16L Jar Returns & Schedules <span class="mod-count" id="cntJars">0</span>
       </button>
     </div>
 
-    <!-- =====================================================================
-         MODULE 1: ORDERS & BOTTLING QUEUE (Original Core Feature)
-         ===================================================================== -->
+    <!-- MODULE 1: ORDERS & BOTTLING QUEUE -->
     <div class="module-panel active" id="modOrders">
       <div class="toolbar">
         <div class="tabs">
-          <button class="tab-btn active" data-category="ALL">All Orders</button>
-          <button class="tab-btn branded-tab" data-category="Custom Branded Label">Custom Hotel-Branded Water</button>
-          <button class="tab-btn standard-tab" data-category="Standard Nice Water">Standard Still / Sparkling / Jumbo</button>
+          <button type="button" class="tab-btn active" data-category="ALL">All Orders</button>
+          <button type="button" class="tab-btn branded-tab" data-category="Custom Branded Label">Custom Hotel-Branded Water</button>
+          <button type="button" class="tab-btn standard-tab" data-category="Standard Nice Water">Standard Still / Sparkling / Jumbo</button>
         </div>
 
         <div class="filters">
@@ -362,9 +388,7 @@
       </div>
     </div>
 
-    <!-- =====================================================================
-         MODULE 2: CLIENT DELIVERY RECEIPT & QUANTITY APPROVALS
-         ===================================================================== -->
+    <!-- MODULE 2: CLIENT DELIVERY RECEIPT & QUANTITY APPROVALS -->
     <div class="module-panel" id="modConfirmations">
       <div class="toolbar">
         <div>
@@ -403,9 +427,7 @@
       </div>
     </div>
 
-    <!-- =====================================================================
-         MODULE 3: DAMAGED PRODUCTS & ISO 22000 RECALL INVESTIGATION
-         ===================================================================== -->
+    <!-- MODULE 3: DAMAGED PRODUCTS & ISO 22000 RECALL INVESTIGATION -->
     <div class="module-panel" id="modIncidents">
       <div class="toolbar">
         <div>
@@ -445,9 +467,7 @@
       </div>
     </div>
 
-    <!-- =====================================================================
-         MODULE 4: CUSTOMER REVIEWS & PRODUCT COMMENTS
-         ===================================================================== -->
+    <!-- MODULE 4: CUSTOMER REVIEWS & PRODUCT COMMENTS -->
     <div class="module-panel" id="modReviews">
       <div class="toolbar">
         <div>
@@ -471,9 +491,7 @@
       </div>
     </div>
 
-    <!-- =====================================================================
-         MODULE 5: 16L JUMBO JAR RETURNS & STANDING SCHEDULES
-         ===================================================================== -->
+    <!-- MODULE 5: 16L JUMBO JAR RETURNS & STANDING SCHEDULES -->
     <div class="module-panel" id="modJars">
       <div class="toolbar">
         <div>
@@ -519,26 +537,23 @@
             <span style="font-size:0.78rem; color:var(--muted);">Nice Beverage & Food Stuff Factory Co. Ltd. — Kator, Juba</span>
           </div>
         </div>
-        <button class="btn btn-outline btn-sm no-print" id="closeModalBtn">✕ Close</button>
+        <button type="button" class="btn btn-outline btn-sm no-print" id="closeModalBtn">✕ Close</button>
       </div>
 
       <div id="modalBody"></div>
 
       <div style="margin-top:1.25rem; display:flex; gap:0.65rem; justify-content:flex-end;" class="no-print">
-        <button class="btn btn-primary" onclick="window.print()">🖨 Print Job Sheet / Waybill</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">🖨 Print Job Sheet / Waybill</button>
       </div>
     </div>
   </div>
 
-  <!-- Firebase Live Admin Script -->
+  <!-- Firebase Live Admin Module -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import {
       getFirestore, collection, onSnapshot, doc, updateDoc, deleteDoc, query, orderBy
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-
-    // Change this staff PIN anytime
-    const STAFF_PIN = "NBF1998";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCgp8-ti1yHSw76wL59EJ6qUuySNqUaIDk",
@@ -553,33 +568,19 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    // 1. Staff Gate Logic
-    const authGate = document.getElementById("authGate");
-    const pinInput = document.getElementById("pinInput");
-    const pinError = document.getElementById("pinError");
-
-    if (sessionStorage.getItem("nbf_admin_unlocked") === "true") {
-      authGate.style.display = "none";
-    }
-
-    function tryUnlock() {
-      if (pinInput.value.trim() === STAFF_PIN) {
-        sessionStorage.setItem("nbf_admin_unlocked", "true");
-        authGate.style.display = "none";
-      } else {
-        pinError.style.display = "block";
-      }
-    }
-    document.getElementById("unlockBtn").addEventListener("click", tryUnlock);
-    pinInput.addEventListener("keydown", (e) => { if (e.key === "Enter") tryUnlock(); });
-
-    // Helpers
     function escapeHtml(str = "") {
       return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     }
 
     function formatDate(ts) {
       return ts?.toDate ? ts.toDate().toLocaleDateString() : "Just now";
+    }
+
+    function showDiagError(msg) {
+      const b = document.getElementById("diagBanner");
+      b.style.display = "block";
+      b.innerHTML = msg;
+      document.getElementById("syncBadge").textContent = "● Firestore Permission / Network Issue";
     }
 
     // Master Module Switcher
@@ -592,9 +593,6 @@
       });
     });
 
-    // =========================================================================
-    // STATE STORES
-    // =========================================================================
     let allOrders = [];
     let allConfirmations = [];
     let allIncidents = [];
@@ -626,61 +624,56 @@
       "Completed / Refilled"
     ];
 
-    // =========================================================================
-    // 1. REAL-TIME LISTENER: ORDERS
-    // =========================================================================
+    // 1. Orders Listener
     onSnapshot(query(collection(db, "nice_beverage_orders"), orderBy("createdAt", "desc")), (snapshot) => {
+      document.getElementById("syncBadge").textContent = "● Live Firestore Sync";
       allOrders = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
       document.getElementById("cntOrders").textContent = allOrders.length;
       updateKpis();
       renderOrdersTable();
     }, (err) => {
-      console.error("Orders read error:", err);
-      document.getElementById("ordersTbody").innerHTML =
-        `<tr><td colspan="7" class="empty-state">⚠️ Unable to load orders. Check Firestore rules for <code>nice_beverage_orders</code>.</td></tr>`;
+      showDiagError(`⚠️ Firestore read error on <code>nice_beverage_orders</code>: ${escapeHtml(err.message)}`);
+      document.getElementById("ordersTbody").innerHTML = `<tr><td colspan="7" class="empty-state">Unable to load orders (${escapeHtml(err.code || "error")}).</td></tr>`;
     });
 
-    // =========================================================================
-    // 2. REAL-TIME LISTENER: CLIENT DELIVERY CONFIRMATIONS
-    // =========================================================================
+    // 2. Delivery Confirmations Listener
     onSnapshot(query(collection(db, "nice_beverage_delivery_confirmations"), orderBy("confirmedAt", "desc")), (snapshot) => {
       allConfirmations = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
       document.getElementById("cntConfirmations").textContent = allConfirmations.length;
       updateKpis();
       renderConfirmationsTable();
+    }, (err) => {
+      document.getElementById("confirmationsTbody").innerHTML = `<tr><td colspan="6" class="empty-state">Error: ${escapeHtml(err.message)}</td></tr>`;
     });
 
-    // =========================================================================
-    // 3. REAL-TIME LISTENER: DAMAGED PRODUCTS & RECALL INCIDENTS
-    // =========================================================================
+    // 3. Quality Incidents Listener
     onSnapshot(query(collection(db, "nice_beverage_quality_incidents"), orderBy("reportedAt", "desc")), (snapshot) => {
       allIncidents = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
       document.getElementById("cntIncidents").textContent = allIncidents.length;
       updateKpis();
       renderIncidentsTable();
+    }, (err) => {
+      document.getElementById("incidentsTbody").innerHTML = `<tr><td colspan="7" class="empty-state">Error: ${escapeHtml(err.message)}</td></tr>`;
     });
 
-    // =========================================================================
-    // 4. REAL-TIME LISTENER: CUSTOMER REVIEWS
-    // =========================================================================
+    // 4. Customer Reviews Listener
     onSnapshot(query(collection(db, "nice_beverage_reviews"), orderBy("createdAt", "desc")), (snapshot) => {
       allReviews = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
       document.getElementById("cntReviews").textContent = allReviews.length;
       renderReviewsGrid();
+    }, (err) => {
+      document.getElementById("reviewsAdminGrid").innerHTML = `<div class="empty-state">Error: ${escapeHtml(err.message)}</div>`;
     });
 
-    // =========================================================================
-    // 5. REAL-TIME LISTENER: 16L JUMBO JAR RETURNS
-    // =========================================================================
+    // 5. 16L Jar Returns Listener
     onSnapshot(query(collection(db, "nice_beverage_jar_returns"), orderBy("createdAt", "desc")), (snapshot) => {
       allJars = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
       document.getElementById("cntJars").textContent = allJars.length;
       renderJarsTable();
+    }, (err) => {
+      document.getElementById("jarsTbody").innerHTML = `<tr><td colspan="7" class="empty-state">Error: ${escapeHtml(err.message)}</td></tr>`;
     });
 
-    // =========================================================================
-    // KPI STRIP UPDATER
-    // =========================================================================
     function updateKpis() {
       const branded = allOrders.filter(o => o.orderType === "Custom Branded Label");
       const standard = allOrders.filter(o => o.orderType !== "Custom Branded Label");
@@ -705,9 +698,6 @@
       document.getElementById("kpiCriticalIncidents").textContent = `${criticalInc.length} critical recall trigger${criticalInc.length === 1 ? "" : "s"}`;
     }
 
-    // =========================================================================
-    // RENDER MODULE 1: ORDERS TABLE
-    // =========================================================================
     function getFilteredOrders() {
       const term = document.getElementById("searchInput").value.trim().toLowerCase();
       const skuVal = document.getElementById("skuFilter").value;
@@ -718,7 +708,7 @@
         if (skuVal !== "ALL" && o.productSku !== skuVal) return false;
         if (statusVal !== "ALL" && o.status !== statusVal) return false;
         if (term) {
-          const hay = `${o.orderRefId}${o.clientName} ${o.contactPerson}${o.phone} ${o.deliveryLocation}${o.batchCode || ""}`.toLowerCase();
+          const hay = `${o.orderRefId} ${o.clientName} ${o.contactPerson} ${o.phone} ${o.deliveryLocation} ${o.batchCode || ""}`.toLowerCase();
           if (!hay.includes(term)) return false;
         }
         return true;
@@ -744,16 +734,15 @@
         const isBranded = o.orderType === "Custom Branded Label";
         const createdStr = formatDate(o.createdAt);
         const waDigits = (o.phone || "").replace(/\D/g, "");
-        const waMsg = encodeURIComponent(`Hello ${o.contactPerson || o.clientName}, your Nice Beverage order ${o.orderRefId} (${o.quantity}x ${o.productSku}) status is now:${o.status}.`);
-        const statusOpts = ORDER_STATUS_OPTIONS.includes(o.status)
-          ? ORDER_STATUS_OPTIONS
-          : [o.status, ...ORDER_STATUS_OPTIONS];
+        const waMsg = encodeURIComponent(`Hello ${o.contactPerson || o.clientName}, your Nice Beverage order ${o.orderRefId} (${o.quantity}x ${o.productSku}) status is now: ${o.status}.`);
+        const statusOpts = ORDER_STATUS_OPTIONS.includes(o.status) ? ORDER_STATUS_OPTIONS : [o.status, ...ORDER_STATUS_OPTIONS];
 
         return `
           <tr>
             <td>
               <strong style="color:var(--navy);">${escapeHtml(o.orderRefId || "N/A")}</strong>
-              <div style="font-size:0.76rem; color:var(--muted);">Logged: ${createdStr}</div>${o.clientVerifiedBy ? `<span class="badge badge-success" style="margin-top:0.3rem;">✓ Signed by ${escapeHtml(o.clientVerifiedBy)}</span>` : ""}
+              <div style="font-size:0.76rem; color:var(--muted);">Logged: ${createdStr}</div>
+              ${o.clientVerifiedBy ? `<span class="badge badge-success" style="margin-top:0.3rem;">✓ Signed by ${escapeHtml(o.clientVerifiedBy)}</span>` : ""}
             </td>
             <td>
               <strong>${escapeHtml(o.clientName)}</strong>
@@ -768,4 +757,372 @@
               <span class="badge ${isBranded ? "badge-branded" : "badge-standard"}">
                 ${isBranded ? "Custom Hotel Branded" : "Standard Nice Stock"}
               </span>
-              <div style="margin-top:0.35rem; font-
+              <div style="margin-top:0.35rem; font-weight:700;">${escapeHtml(o.productSku)}</div>
+              ${o.notes ? `<div style="font-size:0.78rem; color:var(--muted); margin-top:0.2rem;">Note: ${escapeHtml(o.notes)}</div>` : ""}
+            </td>
+            <td>
+              <strong style="font-size:1rem; color:var(--navy);">${Number(o.quantity).toLocaleString()}</strong> <span style="font-size:0.78rem;">units</span>
+              ${o.qtyDeliveredVerified !== undefined ? `<div style="font-size:0.76rem; color:var(--success); font-weight:700;">Verified Delivered: ${o.qtyDeliveredVerified}</div>` : ""}
+              <div style="font-size:0.8rem; color:var(--muted);">📍 ${escapeHtml(o.deliveryLocation)}</div>
+              <div style="font-size:0.78rem; font-weight:600;">📅 Due: ${escapeHtml(o.deliveryDate)}</div>
+            </td>
+            <td>
+              ${o.logoUrl
+                ? `<a href="${escapeHtml(o.logoUrl)}" target="_blank" title="Open full artwork">
+                     <img src="${escapeHtml(o.logoUrl)}" class="logo-thumb" alt="Client Logo" />
+                   </a>
+                   <a href="${escapeHtml(o.logoUrl)}" target="_blank" style="font-size:0.74rem; color:var(--sky); font-weight:700;">Download File ↗</a>`
+                : `<span style="font-size:0.78rem; color:var(--muted);">${isBranded ? "No file attached" : "Standard Nice Label"}</span>`
+              }
+            </td>
+            <td>
+              <select class="status-select ${orderStatusClass(o.status)}" data-id="${o.id}">
+                ${statusOpts.map(opt => `<option value="${escapeHtml(opt)}" ${o.status === opt ? "selected" : ""}>${escapeHtml(opt)}</option>`).join("")}
+              </select>
+              <div>
+                <input
+                  type="text"
+                  class="batch-input"
+                  data-batch-id="${o.id}"
+                  value="${escapeHtml(o.batchCode || "")}"
+                  placeholder="QA Batch # (e.g. B-2612)"
+                />
+              </div>
+            </td>
+            <td>
+              <div style="display:flex; flex-direction:column; gap:0.35rem;">
+                <button type="button" class="btn btn-outline btn-sm view-sheet-btn" data-id="${o.id}">Waybill / Details</button>
+                <button type="button" class="btn btn-danger btn-sm delete-order-btn" data-id="${o.id}" data-ref="${escapeHtml(o.orderRefId)}">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      document.querySelectorAll("#ordersTbody .status-select").forEach(sel => {
+        sel.addEventListener("change", async () => {
+          await updateDoc(doc(db, "nice_beverage_orders", sel.dataset.id), { status: sel.value });
+        });
+      });
+
+      document.querySelectorAll("#ordersTbody .batch-input").forEach(inp => {
+        inp.addEventListener("change", async () => {
+          await updateDoc(doc(db, "nice_beverage_orders", inp.dataset.batchId), { batchCode: inp.value.trim().toUpperCase() });
+        });
+      });
+
+      document.querySelectorAll(".view-sheet-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const order = allOrders.find(x => x.id === btn.dataset.id);
+          if (order) openJobModal(order);
+        });
+      });
+
+      document.querySelectorAll(".delete-order-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          if (confirm(`Delete order ${btn.dataset.ref}?`)) {
+            await deleteDoc(doc(db, "nice_beverage_orders", btn.dataset.id));
+          }
+        });
+      });
+    }
+
+    function renderConfirmationsTable() {
+      const tbody = document.getElementById("confirmationsTbody");
+      const term = document.getElementById("confSearchInput").value.trim().toLowerCase();
+      const condFilter = document.getElementById("confConditionFilter").value;
+
+      const list = allConfirmations.filter(c => {
+        if (condFilter !== "ALL" && c.condition !== condFilter) return false;
+        if (term) {
+          const hay = `${c.orderRefId} ${c.receiverName} ${c.driverRef || ""} ${c.remarks || ""}`.toLowerCase();
+          if (!hay.includes(term)) return false;
+        }
+        return true;
+      });
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="empty-state">No client delivery approvals recorded yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(c => {
+        const variance = Number(c.variance || 0);
+        const varBadge = variance < 0
+          ? `<span class="badge badge-danger">Shortage: ${variance} units</span>`
+          : `<span class="badge badge-success">Exact Match (0 variance)</span>`;
+
+        return `
+          <tr>
+            <td>
+              <strong style="color:var(--navy);">${escapeHtml(c.orderRefId)}</strong>
+              <div style="font-size:0.76rem; color:var(--muted);">Confirmed: ${formatDate(c.confirmedAt)}</div>
+            </td>
+            <td><strong>${escapeHtml(c.receiverName)}</strong></td>
+            <td>
+              <div>Ordered: <strong>${Number(c.qtyOrdered).toLocaleString()}</strong> | Delivered: <strong>${Number(c.qtyReceived).toLocaleString()}</strong></div>
+              <div style="margin-top:0.25rem;">${varBadge}</div>
+            </td>
+            <td>
+              <span class="badge ${c.condition === "100% Intact & Accepted" ? "badge-success" : "badge-warn"}">
+                ${escapeHtml(c.condition)}
+              </span>
+            </td>
+            <td>
+              <div>Driver/Truck: <strong>${escapeHtml(c.driverRef || "Not specified")}</strong></div>
+              ${c.remarks ? `<div style="font-size:0.8rem; color:var(--muted); margin-top:0.2rem;">"${escapeHtml(c.remarks)}"</div>` : ""}
+            </td>
+            <td>
+              <button type="button" class="btn btn-danger btn-sm del-conf-btn" data-id="${c.id}">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".del-conf-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          if (confirm("Delete this delivery confirmation record?")) {
+            await deleteDoc(doc(db, "nice_beverage_delivery_confirmations", btn.dataset.id));
+          }
+        });
+      });
+    }
+
+    function renderIncidentsTable() {
+      const tbody = document.getElementById("incidentsTbody");
+      const term = document.getElementById("incSearchInput").value.trim().toLowerCase();
+      const sevFilter = document.getElementById("incSeverityFilter").value;
+
+      const list = allIncidents.filter(i => {
+        if (sevFilter !== "ALL" && i.severity !== sevFilter) return false;
+        if (term) {
+          const hay = `${i.incidentId} ${i.batchCode} ${i.clientName} ${i.productSku} ${i.orderRefId || ""}`.toLowerCase();
+          if (!hay.includes(term)) return false;
+        }
+        return true;
+      });
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="empty-state">No damaged product or quality incidents reported.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(i => {
+        const isCritical = (i.severity || "").includes("CRITICAL");
+        const waDigits = (i.phone || "").replace(/\D/g, "");
+        const waMsg = encodeURIComponent(`Hello ${i.clientName}, this is Nice Beverage Quality Assurance regarding ticket ${i.incidentId} (Batch ${i.batchCode}).`);
+
+        return `
+          <tr style="${isCritical ? "background:#FFF8F8;" : ""}">
+            <td>
+              <strong style="color:var(--red);">${escapeHtml(i.incidentId)}</strong>
+              <div style="font-size:0.76rem; color:var(--muted);">Reported: ${formatDate(i.reportedAt)}</div>
+              ${i.orderRefId ? `<div style="font-size:0.76rem; font-weight:700;">Order: ${escapeHtml(i.orderRefId)}</div>` : ""}
+            </td>
+            <td>
+              <strong>${escapeHtml(i.clientName)}</strong>
+              <div>
+                <a href="https://wa.me/${waDigits}?text=${waMsg}" target="_blank" style="color:var(--success); text-decoration:none; font-size:0.8rem; font-weight:600;">
+                  📱 ${escapeHtml(i.phone)}
+                </a>
+              </div>
+            </td>
+            <td>
+              <strong>${escapeHtml(i.productSku)}</strong>
+              <div style="margin-top:0.2rem;"><span class="badge badge-warn">Batch: ${escapeHtml(i.batchCode)}</span></div>
+              <div style="font-size:0.8rem; margin-top:0.2rem;">Affected: <strong>${Number(i.affectedQty).toLocaleString()} units</strong></div>
+            </td>
+            <td>
+              <span class="badge ${isCritical ? "badge-danger" : "badge-warn"}">${escapeHtml(i.severity)}</span>
+              <div style="font-weight:700; margin-top:0.3rem;">${escapeHtml(i.issueType)}</div>
+              <div style="font-size:0.8rem; color:var(--muted); margin-top:0.2rem;">${escapeHtml(i.description)}</div>
+            </td>
+            <td>
+              ${i.photoUrl
+                ? `<a href="${escapeHtml(i.photoUrl)}" target="_blank"><img src="${escapeHtml(i.photoUrl)}" class="logo-thumb" alt="Defect Photo" /></a>
+                   <a href="${escapeHtml(i.photoUrl)}" target="_blank" style="font-size:0.74rem; color:var(--sky); font-weight:700;">Inspect Photo ↗</a>`
+                : `<span style="font-size:0.78rem; color:var(--muted);">No photo</span>`
+              }
+            </td>
+            <td>
+              <select class="status-select ${i.qaStatus === "Closed / Resolved" ? "st-done" : "st-danger"}" data-inc-id="${i.id}">
+                ${QA_INCIDENT_STATUS_OPTIONS.map(opt => `<option value="${opt}" ${i.qaStatus === opt ? "selected" : ""}>${opt}</option>`).join("")}
+              </select>
+            </td>
+            <td>
+              <button type="button" class="btn btn-danger btn-sm del-inc-btn" data-id="${i.id}">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      document.querySelectorAll("#incidentsTbody .status-select").forEach(sel => {
+        sel.addEventListener("change", async () => {
+          await updateDoc(doc(db, "nice_beverage_quality_incidents", sel.dataset.incId), { qaStatus: sel.value });
+        });
+      });
+
+      document.querySelectorAll(".del-inc-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          if (confirm("Delete this quality incident record?")) {
+            await deleteDoc(doc(db, "nice_beverage_quality_incidents", btn.dataset.id));
+          }
+        });
+      });
+    }
+
+    function renderReviewsGrid() {
+      const grid = document.getElementById("reviewsAdminGrid");
+      const ratingVal = document.getElementById("revRatingFilter").value;
+
+      const list = allReviews.filter(r => {
+        if (ratingVal !== "ALL" && String(r.rating) !== ratingVal) return false;
+        return true;
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No customer reviews match the selected filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(r => {
+        const stars = "★".repeat(Math.min(5, Math.max(1, r.rating || 5))) + "☆".repeat(Math.max(0, 5 - (r.rating || 5)));
+        return `
+          <div class="review-admin-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+                <strong style="color:var(--navy);">${escapeHtml(r.reviewerName)}</strong>
+                <span style="color:#D97706; font-weight:800;">${stars}</span>
+              </div>
+              <div style="font-size:0.78rem; color:var(--muted); margin-bottom:0.6rem;">
+                <span class="badge badge-standard">${escapeHtml(r.productReviewed)}</span> • ${formatDate(r.createdAt)}
+              </div>
+              <p style="font-size:0.9rem; color:var(--dark); margin-bottom:1rem;">"${escapeHtml(r.comment)}"</p>
+            </div>
+            <div style="display:flex; justify-content:flex-end;">
+              <button type="button" class="btn btn-danger btn-sm del-rev-btn" data-id="${r.id}">Remove Comment</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".del-rev-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          if (confirm("Remove this customer review from the site?")) {
+            await deleteDoc(doc(db, "nice_beverage_reviews", btn.dataset.id));
+          }
+        });
+      });
+    }
+
+    function renderJarsTable() {
+      const tbody = document.getElementById("jarsTbody");
+      const term = document.getElementById("jarSearchInput").value.trim().toLowerCase();
+
+      const list = allJars.filter(j => {
+        if (!term) return true;
+        return `${j.clientName} ${j.phone} ${j.location} ${j.frequency}`.toLowerCase().includes(term);
+      });
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="empty-state">No 16L Jumbo jar return or standing schedule requests yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(j => {
+        const waDigits = (j.phone || "").replace(/\D/g, "");
+        return `
+          <tr>
+            <td>${formatDate(j.createdAt)}</td>
+            <td>
+              <strong>${escapeHtml(j.clientName)}</strong>
+              <div><a href="https://wa.me/${waDigits}" target="_blank" style="color:var(--success); text-decoration:none; font-size:0.8rem; font-weight:600;">📱 ${escapeHtml(j.phone)}</a></div>
+            </td>
+            <td>📍 ${escapeHtml(j.location)}</td>
+            <td>
+              <div>Empty Return: <strong>${Number(j.emptyJarsCount || 0)} jars</strong></div>
+              <div>Full Refill Swap: <strong style="color:var(--navy);">${Number(j.fullRefillCount || 0)} jars</strong></div>
+            </td>
+            <td><span class="badge badge-standard">${escapeHtml(j.frequency)}</span></td>
+            <td>
+              <select class="status-select ${j.status === "Completed / Refilled" ? "st-done" : "st-progress"}" data-jar-id="${j.id}">
+                ${JAR_ROUTE_STATUS_OPTIONS.map(opt => `<option value="${opt}" ${j.status === opt ? "selected" : ""}>${opt}</option>`).join("")}
+              </select>
+            </td>
+            <td>
+              <button type="button" class="btn btn-danger btn-sm del-jar-btn" data-id="${j.id}">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      document.querySelectorAll("#jarsTbody .status-select").forEach(sel => {
+        sel.addEventListener("change", async () => {
+          await updateDoc(doc(db, "nice_beverage_jar_returns", sel.dataset.jarId), { status: sel.value });
+        });
+      });
+
+      document.querySelectorAll(".del-jar-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          if (confirm("Delete this 16L jar return request?")) {
+            await deleteDoc(doc(db, "nice_beverage_jar_returns", btn.dataset.id));
+          }
+        });
+      });
+    }
+
+    const jobModal = document.getElementById("jobModal");
+    function openJobModal(o) {
+      document.getElementById("modalBody").innerHTML = `
+        <div class="modal-grid">
+          <div><strong>Order Reference</strong>${escapeHtml(o.orderRefId)}</div>
+          <div><strong>Current Workflow Status</strong>${escapeHtml(o.status)}</div>
+          <div><strong>Client / Hotel Name</strong>${escapeHtml(o.clientName)}</div>
+          <div><strong>Contact Person & Phone</strong>${escapeHtml(o.contactPerson)} (${escapeHtml(o.phone)})</div>
+          <div><strong>Order Category</strong>${escapeHtml(o.orderType)}</div>
+          <div><strong>Product SKU & Quantity</strong>${Number(o.quantity).toLocaleString()} × ${escapeHtml(o.productSku)}</div>
+          <div><strong>Delivery Location</strong>${escapeHtml(o.deliveryLocation)}</div>
+          <div><strong>Preferred Delivery Date</strong>${escapeHtml(o.deliveryDate)}</div>
+          <div><strong>QA / ISO 22000 Batch Code</strong>${escapeHtml(o.batchCode || "Pending Assignment")}</div>
+          <div><strong>Artwork / Logo</strong>${o.logoUrl ? `<a href="${escapeHtml(o.logoUrl)}" target="_blank">View Uploaded Logo</a>` : "Standard Nice Label"}</div>
+          <div><strong>Client Receiver Verification</strong>${escapeHtml(o.clientVerifiedBy || "Not yet signed off")}</div>
+          <div><strong>Verified Delivered Qty</strong>${o.qtyDeliveredVerified !== undefined ? `${o.qtyDeliveredVerified} units (${escapeHtml(o.deliveryCondition || "")})` : "Pending"}</div>
+        </div>
+        <div style="margin-top:0.85rem; background:var(--bg); padding:0.75rem; border-radius:8px; font-size:0.88rem;">
+          <strong style="display:block; font-size:0.75rem; color:var(--muted);">LABEL TEXT / SPECIAL DELIVERY INSTRUCTIONS</strong>
+          ${escapeHtml(o.notes || "None provided.")}
+        </div>
+        <div style="margin-top:1.25rem; display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.75rem; font-size:0.78rem; color:var(--muted); border-top:1px dashed #CBD5E1; padding-top:0.85rem;">
+          <div>QA Microbiology Sign-off:<br><br>______________________</div>
+          <div>Warehouse Dispatch:<br><br>______________________</div>
+          <div>Client Receiver Stamp:<br><br>______________________</div>
+        </div>
+      `;
+      jobModal.style.display = "flex";
+    }
+    document.getElementById("closeModalBtn").addEventListener("click", () => { jobModal.style.display = "none"; });
+    jobModal.addEventListener("click", (e) => { if (e.target === jobModal) jobModal.style.display = "none"; });
+
+    document.querySelectorAll(".tab-btn").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeCategory = tab.dataset.category;
+        renderOrdersTable();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderOrdersTable);
+    document.getElementById("skuFilter").addEventListener("change", renderOrdersTable);
+    document.getElementById("statusFilter").addEventListener("change", renderOrdersTable);
+    document.getElementById("confSearchInput").addEventListener("input", renderConfirmationsTable);
+    document.getElementById("confConditionFilter").addEventListener("change", renderConfirmationsTable);
+    document.getElementById("incSearchInput").addEventListener("input", renderIncidentsTable);
+    document.getElementById("incSeverityFilter").addEventListener("change", renderIncidentsTable);
+    document.getElementById("revRatingFilter").addEventListener("change", renderReviewsGrid);
+    document.getElementById("jarSearchInput").addEventListener("input", renderJarsTable);
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const rows = getFilteredOrders();
+      if (!rows.length) return alert("No orders to export.");
+      const headers = ["OrderRefID", "ClientName", "ContactPerson", "Phone", "Location", "Category", "ProductSKU", "Quantity", "VerifiedDeliveredQty
